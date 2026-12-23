@@ -1,0 +1,7 @@
+# Original photo and CVs: contain private contact details
+/personal/
+
+# Terraform
+.terraform/
+*.tfstate*
+*.tfvars

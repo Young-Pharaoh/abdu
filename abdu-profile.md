@@ -6,20 +6,35 @@
 ## 1. About me
 
 - I'm **Abdulrahman Tareq**, and I also go by **Abdu Tarek**.
-- I'm a **Software Engineering** student at **Escuela Politécnica Nacional (EPN)** in **Quito, Ecuador**, and I expect to graduate in **2027**.
+- I'm a **Software Engineering** student at **Escuela Politécnica Nacional (EPN)** in **Quito, Ecuador**, and I expect to graduate in **late 2027 or early 2028**.
 - I live in **Quito, Ecuador**, and I've been in Ecuador since **2019**.
 - I'm a full-stack developer at heart. I've built web apps with Java (Servlets/JSP, JPA/Hibernate), JavaScript (Node.js/Express), and Python (FastAPI + React), desktop apps with JavaFX, Swing, C#, and PySide6, and backend APIs and databases.
 - I worked as a **Data Verification & Automation Intern at IQVIA**, where I built a Python geospatial tool that cut manual review of more than 10,000 records from days to minutes.
 - I speak **Arabic (native)**, **English (C2 Proficient, EF SET)**, and **Spanish (fluent)**.
 - GitHub: https://github.com/Young-Pharaoh
 - LinkedIn: linkedin.com/in/abdu-tarek
+- Email: contact@abdu.online
+
+### Why backend and cloud
+I like the logical side of things and solving business problems through code. Hosting and scaling infrastructure is a really useful skill, especially now that having your own servers is very expensive.
+
+### Learning interests
+These are things I'm learning now, not experience I'm claiming:
+- Cloud, in more depth
+- Go
+- Terraform
+- Kubernetes
+- AI and machine learning, and how to use LLMs with real impact in real scenarios
+
+### Outside of code
+I play chess, read books and dance tango.
 
 ---
 
 ## 2. Education
 
 **Escuela Politécnica Nacional (EPN)**, Quito, Ecuador
-**Software Engineering**: Jan 2022 – Jan 2027 (expected graduation 2027)
+**Software Engineering**: Jan 2022 – present (expected graduation late 2027 or early 2028)
 
 Relevant coursework:
 - Systems Programming
@@ -89,7 +104,7 @@ Newest first. Projects with no dates in my sources are listed at the end.
     - `GET /api/export/image` (PNG)
     - `GET /api/export/pdf` (PDF)
   - In Docker, the frontend container uses nginx to serve the app and proxy `/api` requests to the backend.
-- **My role / team:** I did everything.
+- **My role / team:** team coursework. I designed and built the API, the interface and the container setup.
 
 ### Vinyl Web Store
 - **Dates:** Sep 2025 – Jan 2026 · **Context:** EPN
@@ -224,8 +239,9 @@ Newest first. Projects with no dates in my sources are listed at the end.
 **Location:** Quito, Ecuador (UTC-5).
 
 **How I can work:**
-- **On-site / hybrid:** 
-- **Remote:** 
+- **On-site / hybrid:** yes, in Quito
+- **Remote:** yes, in any time zone
+- **Looking for:** full-time backend and cloud roles. Internships and part-time work case by case.
 
 **Conditions:**
 - On-site or hybrid roles must be **in Quito**. Remote roles are fine.
@@ -236,7 +252,7 @@ Newest first. Projects with no dates in my sources are listed at the end.
 ## 12. Quick application facts
 
 - **Name:** Abdulrahman Tareq (Abdu Tarek)
-- **Degree:** Software Engineering, Escuela Politécnica Nacional (EPN), Quito · Jan 2022 – Jan 2027
+- **Degree:** Software Engineering, Escuela Politécnica Nacional (EPN), Quito · Jan 2022 – present, expected graduation late 2027 or early 2028
 - **Experience:** IQVIA Data Verification & Automation Intern (Apr–Sep 2026); remote virtual assistant, US company 
 - **Certifications:** AWS AI Practitioner, AWS Cloud Practitioner, Python PCAP, EF SET C2 (73/100, Jun 2024)
 - **Languages:** Arabic (native), English (C2), Spanish (fluent)
