@@ -1,0 +1,90 @@
+---
+import "@fontsource-variable/jetbrains-mono/wght.css";
+import "@fontsource/ibm-plex-sans/latin-400.css";
+import "@fontsource/ibm-plex-sans/latin-600.css";
+import "../styles/global.css";
+import { copy, other, path } from "../i18n";
+import { site, type Lang } from "../data/site";
+
+interface Props { lang: Lang; page?: string; title: string; description: string; noindex?: boolean; intro?: boolean }
+const { lang, page = "", title, description, noindex = false, intro = false } = Astro.props;
+const t = copy[lang];
+const home = path(lang);
+const alt = other(lang);
+const abs = (p: string) => new URL(p, Astro.site).href;
+const cv = site.cv[lang];
+const person = {
+  "@context": "https://schema.org", "@type": "Person", name: site.name, alternateName: site.fullName,
+  url: abs("/"), email: `mailto:${site.email}`, sameAs: [site.github, site.linkedin],
+  jobTitle: copy.en.about.role, knowsLanguage: ["ar", "en", "es"],
+};
+---
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {noindex ? <meta name="robots" content="noindex" /> : (
+      <Fragment>
+        <link rel="canonical" href={abs(path(lang, page))} />
+        <link rel="alternate" hreflang="en" href={abs(path("en", page))} />
+        <link rel="alternate" hreflang="es" href={abs(path("es", page))} />
+        <link rel="alternate" hreflang="x-default" href={abs(path("en", page))} />
+      </Fragment>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(path(lang, page))} />
+    <meta property="og:image" content={abs("/og.png")} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline>
+      document.documentElement.classList.add("js");
+      try { const s = localStorage.getItem("theme"); if (s === "dark" || s === "light") document.documentElement.dataset.theme = s; } catch {}
+    </script>
+    {intro && <script is:inline>
+      // Plays on arrival or reload, but not when moving around the site or with reduced motion.
+      try {
+        const { type } = performance.getEntriesByType("navigation")[0];
+        const inside = type === "back_forward" || (type === "navigate" && document.referrer.startsWith(location.origin + "/"));
+        if (!inside && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          document.documentElement.classList.add("intro");
+          history.scrollRestoration = "manual";
+          // If the animation has not started by now, show the page without it.
+          setTimeout(() => { if (!document.getElementById("intro")?.hasAttribute("data-on")) document.documentElement.classList.remove("intro"); }, 3000);
+        }
+      } catch {}
+    </script>}
+    {page === "" && !noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />}
+  </head>
+  <body>
+    <slot name="before" />
+    <a class="skip" href="#main">{t.skip}</a>
+    <header class="bar">
+      <a class="brand" href={home}>abdu.online</a>
+      <nav aria-label={t.nav.home}>
+        <a href={`${home}#projects`}>{t.nav.projects}</a>
+        <a href={`${home}#skills`}>{t.nav.skills}</a>
+        <a href={`${home}#experience`}>{t.nav.experience}</a>
+        <a href={`${home}#certifications`}>{t.nav.certifications}</a>
+        <a href={`${home}#contact`}>{t.nav.contact}</a>
+        {cv && <a href={cv}>{t.nav.cv}</a>}
+      </nav>
+      <div class="end">
+        <span class="clock needs-js">{t.clock} <time id="clock"></time></span>
+        <a href={path(alt, page)} hreflang={alt} lang={alt} aria-label={t.switchLang.aria}>{t.switchLang.label}</a>
+        <button id="theme" class="needs-js" type="button" data-light={t.theme.toLight} data-dark={t.theme.toDark}>{t.theme.toLight}</button>
+      </div>
+    </header>
+    <main id="main"><slot /></main>
+    <footer>
+      <span>© {new Date().getFullYear()} {site.name}. {t.footer.rights}</span>
+      <a href={site.repo}>{t.footer.source}</a>
+    </footer>
+    <script src="../scripts/chrome.ts"></script>
+    {site.analyticsToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.analyticsToken })} />}
+  </body>
+</html>

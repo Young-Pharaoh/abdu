@@ -1,0 +1,55 @@
+// Checks the built site. Run `npm run build` first.
+import assert from "node:assert/strict";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import test from "node:test";
+import { fileURLToPath } from "node:url";
+
+const dist = fileURLToPath(new URL("../dist/", import.meta.url));
+const files = readdirSync(dist, { recursive: true });
+const html = files.filter((f) => f.endsWith(".html"));
+const read = (f) => readFileSync(join(dist, f), "utf8");
+
+test("every page exists in English and Spanish", () => {
+  const pages = html.filter((f) => f !== "404.html");
+  const english = pages.filter((f) => !f.startsWith("es/")).sort();
+  const spanish = pages.filter((f) => f.startsWith("es/")).map((f) => f.slice(3)).sort();
+  assert.equal(english.length, 4);
+  assert.deepEqual(spanish, english);
+});
+
+test("internal links and their anchors resolve", () => {
+  for (const file of html) {
+    for (const [, href] of read(file).matchAll(/(?:href|src)="([/#][^"]*)"/g)) {
+      const [path, hash] = href.split("#");
+      const target = path === "" ? file : path.endsWith("/") ? join(path, "index.html") : path;
+      assert.ok(existsSync(join(dist, target)), `${file} links to ${href}`);
+      if (hash) assert.match(read(target), new RegExp(`id="${hash}"`), `${file} links to ${href}`);
+    }
+  }
+});
+
+test("every page has a language, a description and exactly one main heading", () => {
+  for (const file of html) {
+    const page = read(file);
+    assert.match(page, file.startsWith("es/") ? /<html lang="es"/ : /<html lang="en"/);
+    assert.match(page, /<meta name="description" content="[^"]{20,}"/);
+    assert.equal(page.match(/<h1[ >]/g)?.length, 1, file);
+  }
+});
+
+test("project details are in the page without JavaScript", () => {
+  for (const file of ["index.html", "es/index.html"]) {
+    for (const name of ["skillswap", "braillescript", "inventory", "vinyl", "hellocode", "sigprovent"]) {
+      assert.match(read(file), new RegExp(`<div class="project"[^>]*id="project-${name}"[^>]*>\\s*<h3>`));
+    }
+  }
+});
+
+test("the intro is decorative and only opens the home pages", () => {
+  for (const file of html) {
+    const home = file === "index.html" || file === "es/index.html";
+    assert.equal(/<div id="intro" aria-hidden="true"/.test(read(file)), home, file);
+    assert.doesNotMatch(read(file), /<html[^>]*class="[^"]*intro/, file);
+  }
+});

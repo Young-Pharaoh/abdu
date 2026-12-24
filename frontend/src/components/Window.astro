@@ -1,0 +1,12 @@
+---
+// One command and its output. The title is plain language, so nobody has to read shell to navigate.
+interface Props { title: string; cmd?: string; id?: string; class?: string; order?: number; heading?: "h2" | "p" }
+const { title, cmd, id, class: extra = "", order = 0, heading: Title = "h2" } = Astro.props;
+---
+<section class:list={["win", extra]} id={id} style={`--i:${order}`}>
+  <Title class="title">{title}</Title>
+  <div class="screen">
+    {cmd && <p class="cmd" aria-hidden="true"><span class="accent">abdu@quito:~$</span> <span class="typed">{cmd}</span></p>}
+    <slot />
+  </div>
+</section>

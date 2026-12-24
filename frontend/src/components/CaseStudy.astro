@@ -1,0 +1,41 @@
+---
+import { Image } from "astro:assets";
+import { getEntry, render } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Window from "./Window.astro";
+import { copy, path } from "../i18n";
+import type { Project } from "../data/projects";
+import type { Lang } from "../data/site";
+interface Props { lang: Lang; project: Project }
+const { lang, project } = Astro.props;
+const t = copy[lang];
+const entry = await getEntry("cases", `${lang}/${project.slug}`);
+if (!entry) throw new Error(`Missing ${lang} case study for ${project.slug}`);
+const { Content } = await render(entry);
+const { summary, images } = entry.data;
+---
+<Base lang={lang} page={`projects/${project.slug}/`} title={`${project.name} | Abdu Tarek`} description={summary}>
+  <div class="desk case">
+    <aside><Window title={project.name} heading="p">
+      <div><h2>{t.caseStudy.stack}</h2><ul>{project.stack.map((s) => <li>{s}</li>)}</ul></div>
+      {(project.live || project.source) && (
+        <div><h2>{t.caseStudy.links}</h2><ul>
+          {project.live && <li><a href={project.live}>{t.projects.live}</a></li>}
+          {project.source && <li><a href={project.source}>{t.projects.source}</a></li>}
+        </ul></div>
+      )}
+      <a href={`${path(lang)}#projects`}>{t.caseStudy.back}</a>
+    </Window></aside>
+    <article><Window title={`${project.slug}.md`} heading="p" cmd={`cat ${t.cmd.projects}${project.slug}.md`} class="body">
+      <h1>{project.name}</h1>
+      <p class="prose summary">{summary}</p>
+      {images.map((image, i) => (
+        <figure>
+          <Image src={image.src} alt={image.alt} widths={[480, 900, 1280]} sizes="(max-width: 900px) 92vw, 830px" loading={i === 0 ? "eager" : "lazy"} />
+          <figcaption>{image.caption}</figcaption>
+        </figure>
+      ))}
+      <div class="text"><Content /></div>
+    </Window></article>
+  </div>
+</Base>

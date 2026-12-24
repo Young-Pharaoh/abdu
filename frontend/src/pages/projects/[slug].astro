@@ -1,0 +1,7 @@
+---
+import CaseStudy from "../../components/CaseStudy.astro";
+import { projects } from "../../data/projects";
+export const getStaticPaths = () =>
+  projects.filter((p) => p.featured).map((project) => ({ params: { slug: project.slug }, props: { project } }));
+---
+<CaseStudy lang="en" project={Astro.props.project} />

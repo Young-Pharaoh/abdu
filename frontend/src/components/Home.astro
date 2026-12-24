@@ -1,0 +1,72 @@
+---
+import Base from "../layouts/Base.astro";
+import Intro from "./Intro.astro";
+import Portrait from "./Portrait.astro";
+import Projects from "./Projects.astro";
+import Window from "./Window.astro";
+import { copy } from "../i18n";
+import { site, type Lang } from "../data/site";
+const lang = Astro.props.lang as Lang;
+const t = copy[lang];
+const cv = site.cv[lang];
+---
+<Base lang={lang} title={t.title} description={t.description} intro>
+  <Intro slot="before" lang={lang} />
+  <div class="desk">
+    <Window title="abdu@quito: ~" cmd={t.cmd.who} heading="p" class="who">
+      <div class="fetch">
+        <Portrait lang={lang} />
+        <div>
+          <h1>{site.name}</h1>
+          <p class="rule" aria-hidden="true">{"-".repeat(80)}</p>
+          <dl class="kv">{t.facts.map(([k, v]) => <Fragment><dt>{k}</dt><dd>{v}</dd></Fragment>)}</dl>
+        </div>
+      </div>
+    </Window>
+
+    <Window title={t.about.title} cmd={t.cmd.about} id="about" order={1}>
+      <p class="prose">{t.about.intro}</p>
+      <p class="prose open">{t.about.open}</p>
+      <p class="cta">
+        {cv && <a href={cv}>{t.nav.cv}</a>}
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={site.github}>GitHub</a>
+        <a href={site.linkedin}>LinkedIn</a>
+      </p>
+    </Window>
+
+    <Projects lang={lang} />
+
+    <Window title={t.experience.title} cmd={t.cmd.experience} id="experience" order={4}>
+      <p class="delta">{t.experience.result} {t.experience.before} <span class="accent" aria-hidden="true">-&gt;</span><span class="visually-hidden">→</span> {t.experience.after}</p>
+      <p class="prose">{t.experience.body}</p>
+      <p class="dim dates">{t.experience.dates}</p>
+    </Window>
+
+    <Window title={t.skills.title} cmd={t.cmd.skills} id="skills" order={4}>
+      <table>
+        <thead><tr>{t.skills.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>{t.skills.rows.map(([area, tools, where]) => <tr><th scope="row">{area}</th><td>{tools}</td><td>{where}</td></tr>)}</tbody>
+      </table>
+    </Window>
+
+    <Window title={t.certifications.title} cmd={t.cmd.certifications} id="certifications" class="half" order={4}>
+      <ul class="certs">{t.certifications.items.map(([name, issuer]) => <li><b>{name}</b>{issuer}</li>)}</ul>
+    </Window>
+
+    <Window title={t.me.learningTitle} cmd={t.cmd.learning} class="half" order={4}>
+      <ul class="learning">{t.me.learning.map((item) => <li>{item}</li>)}</ul>
+    </Window>
+
+    <Window title={t.me.title} cmd={t.cmd.me} order={4}>
+      <p class="prose">{t.me.why}</p>
+      <p class="prose">{t.me.outside}</p>
+    </Window>
+
+    <Window title={t.contact.title} cmd={t.cmd.contact} id="contact" order={4}>
+      <p class="prose">{t.contact.body}</p>
+      <p class="links"><a href={`mailto:${site.email}`}>{site.email}</a><a href={site.linkedin}>LinkedIn</a><a href={site.github}>GitHub</a></p>
+      <p class="cmd last" aria-hidden="true"><span class="accent">abdu@quito:~$</span> <span class="caret"></span></p>
+    </Window>
+  </div>
+</Base>

@@ -1,0 +1,14 @@
+export type Lang = "en" | "es";
+
+export const site = {
+  name: "Abdu Tarek",
+  fullName: "Abdulrahman Tareq",
+  email: "contact@abdu.online",
+  github: "https://github.com/Young-Pharaoh",
+  linkedin: "https://www.linkedin.com/in/abdu-tarek/",
+  repo: "https://github.com/Young-Pharaoh/abdu",
+  // Final CVs on Cloudflare R2. While a language is null, its download button is not shown.
+  cv: { en: null, es: null } as Record<Lang, string | null>,
+  // Site token from Cloudflare Web Analytics. It is public. While null, visits are not counted.
+  analyticsToken: null as string | null,
+};

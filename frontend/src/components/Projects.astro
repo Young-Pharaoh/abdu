@@ -1,0 +1,35 @@
+---
+import Window from "./Window.astro";
+import { copy, path } from "../i18n";
+import { projects, type Project } from "../data/projects";
+import type { Lang } from "../data/site";
+const lang = Astro.props.lang as Lang;
+const t = copy[lang].projects;
+const { cmd } = copy[lang];
+---
+<Window title={t.title} cmd={`ls ${cmd.projects}`} id="projects" class="list" order={2}>
+  <div id="project-tabs" aria-label={t.list}>
+    {projects.map((p) => <a href={`#project-${p.slug}`} id={`tab-${p.slug}`}>{p.name}</a>)}
+  </div>
+  <p class="keys dim needs-js">{t.keys}</p>
+</Window>
+<Window title={t.detail} cmd={`cat ${cmd.projects}*.md`} class="details" order={3}>
+  <div class="stackable" data-folder={cmd.projects}>
+    {projects.map((p: Project & { slug: (typeof projects)[number]["slug"] }) => (
+      <div class="project" role="group" id={`project-${p.slug}`} aria-labelledby={`tab-${p.slug}`}>
+        <h3>{p.name}</h3>
+        <p class="stack">{p.stack.join(", ")}</p>
+        <p class="prose">{t.items[p.slug].what}</p>
+        <p class="prose">{t.items[p.slug].mine}</p>
+        {(p.featured || p.source || p.live) && (
+          <p class="links">
+            {p.featured && <a href={path(lang, `projects/${p.slug}/`)}>{t.caseStudy}<span class="visually-hidden">: {p.name}</span></a>}
+            {p.live && <a href={p.live}>{t.live}</a>}
+            {p.source && <a href={p.source}>{t.source}</a>}
+          </p>
+        )}
+      </div>
+    ))}
+  </div>
+</Window>
+<script src="../scripts/projects.ts"></script>
