@@ -89,7 +89,7 @@ export const en: Copy = {
     why: "I like the logical side of things, and I like solving business problems with code. Owning servers has become very expensive, so knowing how to host something and let it scale is one of the most useful things I can offer.",
     learningTitle: "Learning now",
     learning: ["Go", "Terraform", "Kubernetes", "Cloud, in more depth", "AI and ML, and where LLMs help with real work"],
-    outside: "Away from the keyboard I play chess, read books and dance tango.",
+    outside: "Away from the keyboard I play chess, read books and watch movies",
   },
   contact: { title: "Contact", body: "Email is the quickest way to reach me. I reply in English, Spanish or Arabic." },
   caseStudy: { back: "All projects", stack: "Stack", links: "Links" },

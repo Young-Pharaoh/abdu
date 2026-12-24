@@ -63,7 +63,7 @@ export const es: Copy = {
     why: "Me gusta el lado lógico de las cosas y resolver problemas de negocio con código. Tener servidores propios se ha vuelto muy caro, así que saber alojar algo y hacer que escale es una de las cosas más útiles que puedo ofrecer.",
     learningTitle: "Aprendiendo ahora",
     learning: ["Go", "Terraform", "Kubernetes", "Cloud, con más profundidad", "IA y ML, y dónde los LLM ayudan en el trabajo real"],
-    outside: "Fuera del teclado juego ajedrez, leo libros y bailo tango.",
+    outside: "Fuera del teclado juego ajedrez, leo libros y ver películas.",
   },
   contact: { title: "Contacto", body: "El correo es la forma más rápida de escribirme. Respondo en español, inglés o árabe." },
   caseStudy: { back: "Todos los proyectos", stack: "Tecnologías", links: "Enlaces" },
