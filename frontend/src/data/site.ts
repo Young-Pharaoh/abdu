@@ -13,5 +13,5 @@ export const site = {
       es: "https://cv.abdu.online/Tarek-CV.pdf" 
   } as Record<Lang, string | null>,
   // Site token from Cloudflare Web Analytics. It is public. While null, visits are not counted.
-  analyticsToken: null as string | null,
+  analyticsToken: "5fd43c59ef2a47ba98893c068b7cd699" as string | null,
 };
