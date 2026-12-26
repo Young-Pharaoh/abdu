@@ -2,7 +2,7 @@ export type Lang = "en" | "es";
 
 export const site = {
   name: "Abdu Tarek",
-  fullName: "Abdulrahman Tareq",
+  fullName: "Abdelrahman Tarek",
   email: "contact@abdu.online",
   github: "https://github.com/Young-Pharaoh",
   linkedin: "https://www.linkedin.com/in/abdu-tarek/",

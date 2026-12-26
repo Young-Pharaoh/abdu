@@ -44,7 +44,7 @@ export const en: Copy = {
     title: "How this site runs",
     rows: [["Pages", "Astro, static"], ["Hosting", "Amazon S3 and CloudFront"], ["DNS, CV files", "Cloudflare"], ["Infrastructure", "Terraform"], ["Deploys", "GitHub Actions"]],
   },
-  facts: [["Role", "Software Engineer, Backend & Cloud"], ["Full name", "Abdulrahman Tareq"], ["Education", "Software Engineering, EPN"], ["Graduating", "Late 2027 or early 2028"], ["Location", "Quito, Ecuador (UTC−5)"], ["Languages", "Arabic, English, Spanish"], ["Certified", "AWS Cloud Practitioner, AWS AI Practitioner, PCAP"], ["Stack", "Java, Jakarta Servlets, Python, FastAPI, PostgreSQL, Docker, Azure DevOps"]],
+  facts: [["Role", "Software Engineer, Backend & Cloud"], ["Full name", "Abdelrahman Tarek"], ["Education", "Software Engineering, EPN"], ["Graduating", "Late 2027 or early 2028"], ["Location", "Quito, Ecuador (UTC−5)"], ["Languages", "Arabic, English, Spanish"], ["Certified", "AWS Cloud Practitioner, AWS AI Practitioner, PCAP"], ["Stack", "Java, Jakarta Servlets, Python, FastAPI, PostgreSQL, Docker, Azure DevOps"]],
   about: {
     title: "About",
     role: "Software Engineer, Backend & Cloud",

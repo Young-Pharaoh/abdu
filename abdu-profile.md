@@ -1,11 +1,11 @@
-# Abdulrahman Tareq (Abdu Tarek): Master Profile
+# Abdelrahman Tarek (Abdu Tarek): Master Profile
 
 
 ---
 
 ## 1. About me
 
-- I'm **Abdulrahman Tareq**, and I also go by **Abdu Tarek**.
+- I'm **Abdelrahman Tarek**, and I also go by **Abdu Tarek**.
 - I'm a **Software Engineering** student at **Escuela Politécnica Nacional (EPN)** in **Quito, Ecuador**, and I expect to graduate in **late 2027 or early 2028**.
 - I live in **Quito, Ecuador**, and I've been in Ecuador since **2019**.
 - I'm a full-stack developer at heart. I've built web apps with Java (Servlets/JSP, JPA/Hibernate), JavaScript (Node.js/Express), and Python (FastAPI + React), desktop apps with JavaFX, Swing, C#, and PySide6, and backend APIs and databases.
@@ -251,7 +251,7 @@ Newest first. Projects with no dates in my sources are listed at the end.
 
 ## 12. Quick application facts
 
-- **Name:** Abdulrahman Tareq (Abdu Tarek)
+- **Name:** Abdelrahman Tarek (Abdu Tarek)
 - **Degree:** Software Engineering, Escuela Politécnica Nacional (EPN), Quito · Jan 2022 – present, expected graduation late 2027 or early 2028
 - **Experience:** IQVIA Data Verification & Automation Intern (Apr–Sep 2026); remote virtual assistant, US company 
 - **Certifications:** AWS AI Practitioner, AWS Cloud Practitioner, Python PCAP, EF SET C2 (73/100, Jun 2024)
