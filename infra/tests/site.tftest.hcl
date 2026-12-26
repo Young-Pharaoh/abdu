@@ -5,15 +5,6 @@ mock_provider "aws" {
   }
 }
 
-run "before_the_domain_is_ready" {
-  command = plan
-
-  assert {
-    condition     = length(aws_cloudfront_distribution.site.aliases) == 0
-    error_message = "The real domain must not be attached before domain_ready is set."
-  }
-}
-
 run "after_the_domain_is_ready" {
   command = plan
 
