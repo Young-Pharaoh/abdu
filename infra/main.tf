@@ -34,7 +34,7 @@ variable "domain" {
 variable "domain_ready" {
   description = "Set to true once the certificate is issued, to serve the site on the real domain."
   type        = bool
-  default     = false
+  default     = true
 }
 
 locals {

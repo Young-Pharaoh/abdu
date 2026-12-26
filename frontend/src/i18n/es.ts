@@ -23,7 +23,7 @@ export const es: Copy = {
     title: "Sobre mí",
     role: "Ingeniero de Software, Backend y Cloud",
     intro: "Estudio Ingeniería de Software en Quito. Construyo sistemas backend y automatizo las partes tediosas del trabajo de otras personas, sobre todo en Java y Python.",
-    open: "Busco un puesto de tiempo completo en backend o cloud, remoto o en Quito.",
+    open: "", // "Busco un puesto de tiempo completo en backend o cloud, remoto o en Quito."
   },
   experience: {
     title: "Experiencia en IQVIA",
