@@ -15,7 +15,7 @@ const alt = other(lang);
 const abs = (p: string) => new URL(p, Astro.site).href;
 const cv = site.cv[lang];
 const person = {
-  "@context": "https://schema.org", "@type": "Person", name: site.name, alternateName: site.fullName,
+  "@context": "https://schema.org", "@type": "Person", name: site.fullName, alternateName: site.name,
   url: abs("/"), email: `mailto:${site.email}`, sameAs: [site.github, site.linkedin],
   jobTitle: copy.en.about.role, knowsLanguage: ["ar", "en", "es"],
 };
