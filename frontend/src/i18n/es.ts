@@ -18,7 +18,7 @@ export const es: Copy = {
     title: "Cómo funciona este sitio",
     rows: [["Páginas", "Astro, estáticas"], ["Hosting", "Amazon S3 y CloudFront"], ["DNS y CV", "Cloudflare"], ["Infraestructura", "Terraform"], ["Despliegues", "GitHub Actions"]],
   },
-  facts: [["Rol", "Ingeniero de Software, Backend y Cloud"], ["Nombre completo", "Abdulrahman Tareq"], ["Educación", "Ingeniería de Software, EPN"], ["Graduación", "Fines de 2027 o inicios de 2028"], ["Ubicación", "Quito, Ecuador (UTC−5)"], ["Idiomas", "Árabe, inglés, español"], ["Certificados", "AWS Cloud Practitioner, AWS AI Practitioner, PCAP"], ["Tecnologías", "Java, Jakarta Servlets, Python, FastAPI, PostgreSQL, Docker, Azure DevOps"]],
+  facts: [["Rol", "Ingeniero de Software, Backend y Cloud"], ["Nombre", "Abdulrahman Tareq"], ["Educación", "Ingeniería de Software, EPN"], ["Graduación", "Fines de 2027 o inicios de 2028"], ["Ubicación", "Quito, Ecuador (UTC−5)"], ["Idiomas", "Árabe, inglés, español"], ["Certificados", "AWS Cloud Practitioner, AWS AI Practitioner, PCAP"], ["Tecnologías", "Java, Jakarta Servlets, Python, FastAPI, PostgreSQL, Docker, Azure DevOps"]],
   about: {
     title: "Sobre mí",
     role: "Ingeniero de Software, Backend y Cloud",

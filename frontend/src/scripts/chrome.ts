@@ -1,26 +1,39 @@
 // Top bar: theme toggle and Quito clock.
+import type { TransitionBeforeSwapEvent } from "astro:transitions/client";
+import { onPage } from "./page";
+
 const root = document.documentElement;
-const button = document.getElementById("theme") as HTMLButtonElement;
 const system = matchMedia("(prefers-color-scheme: dark)");
 const isDark = () => (root.dataset.theme ? root.dataset.theme === "dark" : system.matches);
-
-function render() {
-  button.textContent = (isDark() ? button.dataset.light : button.dataset.dark) ?? "";
-  document.dispatchEvent(new Event("themechange"));
-}
-button.addEventListener("click", () => {
-  const next = isDark() ? "light" : "dark";
-  root.dataset.theme = next;
-  try { localStorage.setItem("theme", next); } catch { /* private mode: applies to this page only */ }
-  render();
-});
-system.addEventListener("change", render);
-render();
-
-const clock = document.getElementById("clock")!;
 const format = new Intl.DateTimeFormat("en-GB", { timeZone: "America/Guayaquil", hour: "2-digit", minute: "2-digit" });
-const tick = () => { clock.textContent = format.format(new Date()); };
-tick();
-setInterval(tick, 10_000);
 
-export {};
+// The router replaces the attributes of <html> with those of the next page, which has no theme yet.
+document.addEventListener("astro:before-swap", (event) => {
+  const next = (event as TransitionBeforeSwapEvent).newDocument.documentElement;
+  next.classList.add("js");
+  next.dataset.routed = "";
+  if (root.dataset.theme) next.dataset.theme = root.dataset.theme;
+});
+
+onPage("#theme", (signal) => {
+  const button = document.getElementById("theme") as HTMLButtonElement;
+  const clock = document.getElementById("clock")!;
+
+  function render() {
+    button.textContent = (isDark() ? button.dataset.light : button.dataset.dark) ?? "";
+    document.dispatchEvent(new Event("themechange"));
+  }
+  button.addEventListener("click", () => {
+    const next = isDark() ? "light" : "dark";
+    root.dataset.theme = next;
+    try { localStorage.setItem("theme", next); } catch { /* private mode: lasts until the site is left */ }
+    render();
+  });
+  system.addEventListener("change", render, { signal });
+  render();
+
+  const tick = () => { clock.textContent = format.format(new Date()); };
+  tick();
+  const timer = setInterval(tick, 10_000);
+  signal.addEventListener("abort", () => clearInterval(timer));
+});

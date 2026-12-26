@@ -3,6 +3,7 @@ import "@fontsource-variable/jetbrains-mono/wght.css";
 import "@fontsource/ibm-plex-sans/latin-400.css";
 import "@fontsource/ibm-plex-sans/latin-600.css";
 import "../styles/global.css";
+import { ClientRouter } from "astro:transitions";
 import { copy, other, path } from "../i18n";
 import { site, type Lang } from "../data/site";
 
@@ -20,7 +21,7 @@ const person = {
 };
 ---
 <!doctype html>
-<html lang={t.htmlLang}>
+<html lang={t.htmlLang} transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -41,6 +42,8 @@ const person = {
     <meta property="og:image" content={abs("/og.png")} />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {/* Changes pages in place. On a full load, Firefox shows its own background for a moment, in the system's theme. */}
+    <ClientRouter fallback="swap" />
     <script is:inline>
       document.documentElement.classList.add("js");
       try { const s = localStorage.getItem("theme"); if (s === "dark" || s === "light") document.documentElement.dataset.theme = s; } catch {}
@@ -49,7 +52,7 @@ const person = {
       // Plays on arrival or reload, but not when moving around the site or with reduced motion.
       try {
         const { type } = performance.getEntriesByType("navigation")[0];
-        const inside = type === "back_forward" || (type === "navigate" && document.referrer.startsWith(location.origin + "/"));
+        const inside = "routed" in document.documentElement.dataset || type === "back_forward" || (type === "navigate" && document.referrer.startsWith(location.origin + "/"));
         if (!inside && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
           document.documentElement.classList.add("intro");
           history.scrollRestoration = "manual";

@@ -202,7 +202,6 @@ function start() {
     removeEventListener("resize", layout);
     root.classList.remove("intro", "opening");
     document.dispatchEvent(new Event("introend"));
-    history.scrollRestoration = "auto";
     stage.remove();
   }
 
@@ -215,6 +214,7 @@ function start() {
 
 if (root.classList.contains("intro")) {
   stage.dataset.on = "";
+  scrollTo({ top: 0, behavior: "instant" }); // After a reload, the router has restored the old position.
   // Letters must exist before they are drawn, but a slow font should not hold up the page.
   const fonts = Promise.all([document.fonts.load('500 12px "JetBrains Mono Variable"'), document.fonts.load('700 12px "Noto Kufi Arabic"', "مرحبا")]);
   Promise.race([fonts, new Promise((done) => setTimeout(done, 1200))])

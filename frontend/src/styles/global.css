@@ -88,7 +88,8 @@ h1 { font-size: 36px; line-height: 1.15; }
 .portrait canvas { display: none; position: absolute; inset: 0; width: 100%; height: 100%; }
 .portrait.live canvas { display: block; }
 .portrait.live pre { visibility: hidden; }
-.portrait .flip { all: unset; position: absolute; inset: 0; cursor: pointer; }
+/* Without the tap highlight, which would cover the whole portrait on phones */
+.portrait .flip { all: unset; position: absolute; inset: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .portrait .flip:focus-visible { outline: 2px solid var(--green); }
 .portrait .back { position: absolute; inset: 0; display: grid; align-content: center; gap: 16px; padding: 0 10px; pointer-events: none; }
 .portrait.flipped pre, .portrait.flipped canvas { visibility: hidden; }

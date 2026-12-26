@@ -32,7 +32,7 @@ test("internal links and their anchors resolve", () => {
 test("every page has a language, a description and exactly one main heading", () => {
   for (const file of html) {
     const page = read(file);
-    assert.match(page, file.startsWith("es/") ? /<html lang="es"/ : /<html lang="en"/);
+    assert.match(page, file.startsWith("es/") ? /<html[^>]* lang="es"/ : /<html[^>]* lang="en"/);
     assert.match(page, /<meta name="description" content="[^"]{20,}"/);
     assert.equal(page.match(/<h1[ >]/g)?.length, 1, file);
   }
