@@ -1,12 +1,22 @@
 # abdu.online
 
-The source of my portfolio: a static site in English and Spanish, built with Astro.
+I built this repository as the source of my portfolio, [abdu.online](https://abdu.online). It is a static site in English and Spanish, made with Astro.
 
-This code is public so you can see how the site is made. It is not open source: all rights are reserved, and the code, text, portrait and CV may not be reused without permission.
+I keep the code public so you can see how I made the site. All rights are reserved. The code, text, portrait and CV may not be reused without permission.
+
+## How I built the site
+
+I generate the pages with Astro and TypeScript. English is at `/`, and Spanish is under `/es/`. The pages and the CV download work without JavaScript. I add small scripts for the theme switch, the opening animation, the ASCII portrait and the project tabs. Changing language swaps the page in place, so the theme stays put.
+
+I keep the facts in [`abdu-profile.md`](abdu-profile.md). The tests check the site against that file. I write the page text in `frontend/src/i18n/`, and the case studies in `frontend/src/content/cases/`.
+
+I serve the built files from a private S3 bucket through CloudFront. DNS, email forwarding and the CV files stay on Cloudflare. I describe the AWS side in Terraform, in [`infra/`](infra/). GitHub Actions builds the site on every push to `master` and publishes it with short-lived credentials.
+
+I recorded the main decisions in [`docs/adr/`](docs/adr/).
 
 ## Run it
 
-Requires Node.js 22.23.4 or later.
+I use Node.js 22.23.4 or later.
 
 ```bash
 cd frontend
@@ -21,10 +31,10 @@ npm run check:launch   # list what is still missing before going live
 
 | Path | What it holds |
 |---|---|
-| `abdu-profile.md` | The Master Profile that the site's facts are checked against |
+| `abdu-profile.md` | The Master Profile that I check the site's facts against |
 | `frontend/src/data/` | Projects, links and the ASCII portrait |
 | `frontend/src/i18n/` | All page text, in English and Spanish |
 | `frontend/src/content/cases/` | Case studies |
-| `infra/` | AWS hosting in Terraform, and the steps to go live |
-| `docs/adr/` | Why the main decisions were made |
+| `infra/` | How I host the site on AWS |
+| `docs/adr/` | Why I made the main decisions |
 | `GLOSSARY.md` | What the project's terms mean |
