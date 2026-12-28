@@ -66,7 +66,7 @@ export const es: Copy = {
     outside: "Fuera del teclado juego ajedrez, leo libros y ver películas.",
   },
   contact: { title: "Contacto", body: "El correo es la forma más rápida de escribirme. Respondo en español, inglés o árabe." },
-  caseStudy: { back: "Todos los proyectos", stack: "Tecnologías", links: "Enlaces" },
+  caseStudy: { back: "Todos los proyectos", stack: "Tecnologías", links: "Enlaces", next: "Siguiente proyecto" },
   footer: { rights: "Todos los derechos reservados.", source: "Cómo está hecho este sitio" },
   notFound: { title: "Página no encontrada", body: "No hay nada en esta dirección. Puede que se haya movido.", home: "Ir al inicio" },
 };
