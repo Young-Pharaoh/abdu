@@ -78,7 +78,7 @@ a { color: var(--cyan); text-underline-offset: 4px; text-decoration-thickness: 1
 .skip:focus { inset-inline-start: 14px; top: 8px; z-index: 6; background: var(--bg); padding: 8px 12px; }
 
 /* The characters live behind the page and in front of its background. See scripts/cast.ts. */
-#cast { position: fixed; inset: 0 auto auto 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; color: var(--strong); outline: 0 solid var(--green); }
+#cast { position: fixed; inset: 0 auto auto 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; direction: ltr; color: var(--strong); outline: 0 solid var(--green); }
 .figure { display: none; }
 .cast .figure { display: block; }
 
@@ -138,8 +138,25 @@ h1 { font-size: clamp(64px, min(11.4vw, 21vh), 190px); line-height: .84; letter-
 /* Without the tap highlight, which would cover the whole portrait on phones */
 .portrait .flip { all: unset; position: absolute; inset: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .portrait .flip:focus-visible { outline: 2px solid var(--green); }
-.portrait .back { position: absolute; inset: 15% 0 0; display: grid; align-content: center; justify-content: center; gap: 14px; pointer-events: none; font-size: clamp(11px, 2.5cqw, 15px); animation: print .5s .55s steps(6) both; }
-.portrait .back .kv { display: grid; grid-template-columns: max-content max-content; gap: 5px 18px; }
+.portrait .back { position: absolute; inset: 23% 7% 8%; display: grid; align-content: center; justify-content: center; gap: 0.8em; pointer-events: none; font-size: clamp(11px, 2.5cqw, 15px); line-height: 1.25; animation: print .5s .55s steps(6) both; }
+[dir="rtl"] .portrait .back { animation-name: print-rtl; }
+.portrait .back .accent { text-align: center; }
+/* The hero sets .kv to 14.5px. The cloud list has to follow the size of the portrait instead. */
+.portrait .back .kv { display: grid; grid-template-columns: max-content minmax(0, max-content); gap: 0.34em 0.9em; max-width: 100%; font-size: inherit; }
+.portrait .back dd { min-width: 0; }
+/* Between a phone and a desktop the opening is wider, and a long line may wrap. */
+@container (max-width: 480px) {
+  .portrait .back { inset: 31% 8% 13%; font-size: clamp(10px, 3.55cqw, 13px); gap: 0.45em; }
+  .portrait .back .kv { gap: 0.22em 0.45em; }
+  .portrait .back dd { max-width: 18ch; text-wrap: balance; }
+}
+/* A phone portrait is too small for the specs to sit inside the cloud. They go under it. */
+@container (max-width: 399px) {
+  .portrait .back { inset: 48% 3% 3%; font-size: clamp(11px, 3.5cqw, 13px); gap: 0.35em; align-content: start; }
+  .portrait .back .kv { gap: 0.16em 0.5em; }
+  .portrait .back dd { max-width: none; }
+  .portrait .back :is(dt, dd) { white-space: nowrap; }
+}
 .portrait.flipped pre { visibility: hidden; }
 
 /* About */
@@ -257,7 +274,7 @@ main > .missing { min-height: calc(92svh - var(--bar)); padding-block: 40px; }
   .portrait { width: min(84%, 46svh); }
   h1 { font-size: clamp(64px, 26.5vw, 170px); }
   .kv > div { grid-template-columns: 10.5ch minmax(0, 1fr); gap: 0 12px; }
-  .portrait .back { font-size: clamp(9px, 3.1cqw, 14px); }
+  .portrait .back { font-size: clamp(10px, 3.55cqw, 13px); }
   main > .about { padding-block: 90px; }
   .projects .side { position: static; height: auto; padding: 0; }
   .projects .side .figure, .keys, #project-tabs { display: none; }
