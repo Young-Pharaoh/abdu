@@ -11,6 +11,7 @@ const format = new Intl.DateTimeFormat("en-GB", { timeZone: "America/Guayaquil",
 document.addEventListener("astro:before-swap", (event) => {
   const next = (event as TransitionBeforeSwapEvent).newDocument.documentElement;
   next.classList.add("js");
+  for (const name of ["cast", "live"]) next.classList.toggle(name, root.classList.contains(name));
   next.dataset.routed = "";
   if (root.dataset.theme) next.dataset.theme = root.dataset.theme;
 });
@@ -21,7 +22,7 @@ onPage("#theme", (signal) => {
 
   function render() {
     button.textContent = (isDark() ? button.dataset.light : button.dataset.dark) ?? "";
-    document.dispatchEvent(new Event("themechange"));
+    document.dispatchEvent(new Event("recolor"));
   }
   button.addEventListener("click", () => {
     const next = isDark() ? "light" : "dark";
