@@ -77,7 +77,7 @@ const person = {
         <a href={`${home}#experience`}>{t.nav.experience}</a>
         <a href={`${home}#certifications`}>{t.nav.certifications}</a>
         <a href={`${home}#contact`}>{t.nav.contact}</a>
-        {cv && <a href={cv}>{t.nav.cv}</a>}
+        {cv && <a class="cv" href={cv}>{t.nav.cv}</a>}
       </nav>
       <div class="end">
         <span class="clock needs-js">{t.clock} <time id="clock"></time></span>
@@ -92,6 +92,7 @@ const person = {
     </footer>
     <script src="../scripts/chrome.ts"></script>
     <script src="../scripts/cast.ts"></script>
+    <script src="../scripts/print.ts"></script>
     {site.analyticsToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.analyticsToken })} />}
   </body>
 </html>

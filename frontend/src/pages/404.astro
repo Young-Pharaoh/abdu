@@ -1,21 +1,25 @@
 ---
 import Base from "../layouts/Base.astro";
-import Window from "../components/Window.astro";
+import Command from "../components/Command.astro";
 import { copy, path } from "../i18n";
 const langs = ["en", "es"] as const;
 ---
 <Base lang="en" title={`${copy.en.notFound.title} | Abdu Tarek`} description={copy.en.notFound.body} noindex>
-  <div class="desk">
-    {langs.map((lang) => {
-      const t = copy[lang].notFound;
-      const Heading = lang === "en" ? "h1" : "h2";
-      return (
-        <div lang={lang}><Window title="404" heading="p" cmd="cat 404.md">
-          <Heading>{t.title}</Heading>
-          <p class="prose">{t.body}</p>
-          <p class="links"><a href={path(lang)}>{t.home}</a></p>
-        </Window></div>
-      );
-    })}
-  </div>
+  <section class="missing">
+    <Command cmd="cat 404.md" />
+    <div class="figure" data-figure="missing" aria-hidden="true"></div>
+    <div class="pair">
+      {langs.map((lang) => {
+        const t = copy[lang].notFound;
+        const Heading = lang === "en" ? "h1" : "h2";
+        return (
+          <div lang={lang}>
+            <Heading>{t.title}</Heading>
+            <p class="prose">{t.body}</p>
+            <p class="links"><a href={path(lang)}>{t.home}</a></p>
+          </div>
+        );
+      })}
+    </div>
+  </section>
 </Base>

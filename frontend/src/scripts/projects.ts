@@ -1,64 +1,47 @@
-// Turns the project links and articles into tabs. Without this script they remain a readable list.
+// Marks the project being read, shows its figure in the column that stays in view, and adds j / k.
 import { onPage } from "./page";
 
 onPage("#project-tabs", (signal) => {
-  const list = document.getElementById("project-tabs")!;
-  const tabs = [...list.querySelectorAll<HTMLAnchorElement>("a")];
-  const panels = tabs.map((tab) => document.querySelector<HTMLElement>(tab.hash)!);
-  const typed = document.querySelector<HTMLElement>(".details .typed")!;
-  const folder = document.querySelector<HTMLElement>("[data-folder]")!.dataset.folder;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>("#project-tabs a")];
+  const projects = links.map((link) => document.querySelector<HTMLElement>(link.hash)!);
+  const stage = document.querySelector<HTMLElement>("#projects .side [data-figure]")!;
   const still = matchMedia("(prefers-reduced-motion: reduce)");
-  let current = 0, typing = 0;
+  let current = -1, waiting = 0;
 
-  /** Retypes the file name in the window that shows the project. */
-  function type(file: string) {
-    const command = `cat ${folder}`;
-    clearInterval(typing);
-    let length = still.matches ? file.length : 0;
-    typed.textContent = command + file.slice(0, length);
-    if (length < file.length) typing = window.setInterval(() => {
-      typed.textContent = command + file.slice(0, ++length);
-      if (length === file.length) clearInterval(typing);
-    }, 22);
+  function update() {
+    waiting = 0;
+    const middle = innerHeight * 0.55;
+    let next = 0;
+    projects.forEach((project, i) => { if (project.getBoundingClientRect().top < middle) next = i; });
+    if (next === current) return;
+    current = next;
+    links.forEach((link, i) => { if (i === current) link.setAttribute("aria-current", "true"); else link.removeAttribute("aria-current"); });
+    projects.forEach((project, i) => project.toggleAttribute("data-current", i === current));
+    stage.dataset.figure = projects[current].dataset.shape;
+    document.dispatchEvent(new Event("recast"));
   }
+  const queue = () => { waiting ||= requestAnimationFrame(update); };
+  addEventListener("scroll", queue, { signal, passive: true });
+  addEventListener("resize", queue, { signal });
 
-  list.setAttribute("role", "tablist");
-  list.setAttribute("aria-orientation", "vertical");
-  tabs.forEach((tab, i) => {
-    tab.setAttribute("role", "tab");
-    tab.setAttribute("aria-controls", panels[i].id);
-    panels[i].setAttribute("role", "tabpanel");
-    tab.addEventListener("click", (event) => { event.preventDefault(); select(i); });
-  });
-
-  function select(index: number, focus = false) {
-    current = (index + tabs.length) % tabs.length;
-    tabs.forEach((tab, i) => {
-      tab.setAttribute("aria-selected", String(i === current));
-      tab.tabIndex = i === current ? 0 : -1;
-      panels[i].toggleAttribute("data-off", i !== current);
-    });
-    type(`${panels[current].id.replace("project-", "")}.md`);
-    if (focus) tabs[current].focus({ preventScroll: true });
-  }
-
-  list.addEventListener("keydown", (event) => {
-    const next = { ArrowDown: current + 1, ArrowUp: current - 1, Home: 0, End: tabs.length - 1 }[event.key];
-    if (next === undefined) return;
-    event.preventDefault();
-    select(next, true);
-  });
   document.addEventListener("keydown", (event) => {
-    if (event.metaKey || event.ctrlKey || event.altKey) return;
-    if (event.key === "j") select(current + 1, true);
-    if (event.key === "k") select(current - 1, true);
+    if (event.metaKey || event.ctrlKey || event.altKey || (event.key !== "j" && event.key !== "k")) return;
+    const section = document.getElementById("projects")!.getBoundingClientRect();
+    // From outside the section, the first press goes to the nearest project.
+    const inside = section.top < innerHeight * 0.4 && section.bottom > innerHeight * 0.6;
+    const next = inside ? current + (event.key === "j" ? 1 : -1) : current;
+    projects[Math.min(projects.length - 1, Math.max(0, next))].scrollIntoView({ block: "center", behavior: still.matches ? "instant" : "smooth" });
   }, { signal });
+  update();
+});
 
-  const linked = () => {
-    const i = panels.findIndex((panel) => `#${panel.id}` === location.hash);
-    select(i < 0 ? current : i);
-  };
-  addEventListener("hashchange", linked, { signal });
-  signal.addEventListener("abort", () => clearInterval(typing));
-  linked();
+// The layers beside the skills table react to the row being pointed at.
+onPage("#skills table", () => {
+  const stage = document.querySelector<HTMLElement>("#skills [data-figure]")!;
+  const rows = [...document.querySelectorAll<HTMLElement>("#skills tbody tr")];
+  const point = (i: number) => { stage.dataset.active = String(i); document.dispatchEvent(new Event("recast")); };
+  rows.forEach((row, i) => {
+    row.addEventListener("pointerenter", () => point(i));
+    row.addEventListener("pointerleave", () => point(-1));
+  });
 });
