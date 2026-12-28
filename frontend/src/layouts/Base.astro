@@ -46,6 +46,8 @@ const person = {
     <ClientRouter fallback="swap" />
     <script is:inline>
       document.documentElement.classList.add("js");
+      // Room for the figures is only made where they can be drawn.
+      if ("WebGL2RenderingContext" in window) document.documentElement.classList.add("cast");
       try { const s = localStorage.getItem("theme"); if (s === "dark" || s === "light") document.documentElement.dataset.theme = s; } catch {}
     </script>
     {intro && <script is:inline>
@@ -64,6 +66,7 @@ const person = {
     {page === "" && !noindex && <script is:inline type="application/ld+json" set:html={JSON.stringify(person)} />}
   </head>
   <body>
+    <canvas id="cast" aria-hidden="true" transition:persist></canvas>
     <slot name="before" />
     <a class="skip" href="#main">{t.skip}</a>
     <header class="bar">
@@ -74,7 +77,7 @@ const person = {
         <a href={`${home}#experience`}>{t.nav.experience}</a>
         <a href={`${home}#certifications`}>{t.nav.certifications}</a>
         <a href={`${home}#contact`}>{t.nav.contact}</a>
-        {cv && <a href={cv}>{t.nav.cv}</a>}
+        {cv && <a class="cv" href={cv}>{t.nav.cv}</a>}
       </nav>
       <div class="end">
         <span class="clock needs-js">{t.clock} <time id="clock"></time></span>
@@ -88,6 +91,8 @@ const person = {
       <a href={site.repo}>{t.footer.source}</a>
     </footer>
     <script src="../scripts/chrome.ts"></script>
+    <script src="../scripts/cast.ts"></script>
+    <script src="../scripts/print.ts"></script>
     {site.analyticsToken && <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: site.analyticsToken })} />}
   </body>
 </html>

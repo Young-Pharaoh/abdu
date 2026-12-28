@@ -5,10 +5,10 @@ import type { Lang } from "../data/site";
 const t = copy[Astro.props.lang as Lang].portrait;
 ---
 <div class="portrait" id="portrait">
-  <div role="img" aria-label={t.alt}>
+  <div role="img" aria-label={t.alt} data-figure="face">
+    {/* Without JavaScript or WebGL, this is the portrait. Otherwise the cast draws it here. */}
     <pre class="on-dark" aria-hidden="true">{portrait.dark.join("\n")}</pre>
     <pre class="on-light" aria-hidden="true">{portrait.light.join("\n")}</pre>
-    <canvas aria-hidden="true"></canvas>
   </div>
   <button class="flip needs-js" type="button" aria-expanded="false" aria-controls="portrait-back" aria-label={t.flip} title={t.flip} data-flip={t.flip} data-back={t.back}></button>
   <div class="back" id="portrait-back" hidden>

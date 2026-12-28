@@ -21,7 +21,7 @@ export interface Copy {
   skills: { title: string; head: [string, string, string]; rows: [string, string, string][] };
   me: { title: string; why: string; learningTitle: string; learning: string[]; outside: string };
   contact: { title: string; body: string };
-  caseStudy: { back: string; stack: string; links: string };
+  caseStudy: { back: string; stack: string; links: string; next: string };
   footer: { rights: string; source: string };
   notFound: { title: string; body: string; home: string };
 }
@@ -92,7 +92,7 @@ export const en: Copy = {
     outside: "Away from the keyboard I play chess, read books and watch movies",
   },
   contact: { title: "Contact", body: "Email is the quickest way to reach me. I reply in English, Spanish or Arabic." },
-  caseStudy: { back: "All projects", stack: "Stack", links: "Links" },
+  caseStudy: { back: "All projects", stack: "Stack", links: "Links", next: "Next project" },
   footer: { rights: "All rights reserved.", source: "How this site is built" },
   notFound: { title: "Page not found", body: "There's nothing at this address. It may have moved.", home: "Go to the home page" },
 };

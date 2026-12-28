@@ -1,11 +1,10 @@
 // Opening animation. See Intro.astro for the markup and Base.astro for when it plays.
-import { COLS, RAMP, font, shade } from "./ascii";
+import { COLS, GLYPHS as glyphs, NOISE, RAMP, clamp, ease, fit, font, shade } from "./ascii";
 
 const root = document.documentElement;
 const stage = document.getElementById("intro")!;
 
 const WORDS = [["Hello", "en"], ["Hola", "es"], ["مرحبا", "ar"]] as const;
-const NOISE = [..."abdu01{}[]<>/$&?ñáéíóúعربيمضحك"];
 const GATHER = 2700, LAND = 1300;
 const MOUTH = { row: 31, col: 43 };
 
@@ -13,7 +12,7 @@ function start() {
   const canvas = stage.querySelector("canvas")!, ctx = canvas.getContext("2d")!;
   const box = stage.querySelector<HTMLElement>(".box")!;
   const say = box.querySelector<HTMLElement>(".say")!, text = say.querySelector("span")!;
-  const home = document.querySelector<HTMLCanvasElement>("#portrait canvas")!;
+  const home = document.querySelector<HTMLElement>("#portrait [data-figure]")!;
   const source = [...document.querySelectorAll<HTMLElement>("#portrait pre")].find((pre) => getComputedStyle(pre).display !== "none")!;
   const light = source.className === "on-light";
   const rows = source.textContent!.split("\n");
@@ -40,7 +39,6 @@ function start() {
   layout();
 
   // --- Every character is drawn once per color, then copied, which keeps thousands of them cheap ---
-  const glyphs = [...new Set([...RAMP.slice(1), ...NOISE])];
   const sheet = document.createElement("canvas"), pen = sheet.getContext("2d")!;
   const unit = face.lh * dpr, cellW = Math.ceil(unit * 1.5), cellH = Math.ceil(unit * 1.7), pad = Math.ceil(unit * 0.3);
   sheet.width = cellW * glyphs.length; sheet.height = cellH * 2;
@@ -81,8 +79,6 @@ function start() {
   let clock = 0, previous = 0, talk = 0, pace = 16, landing = -1, skipped = false, over = false;
   const timers = new Set<{ at: number; done: () => void }>();
   const sleep = (ms: number) => skipped ? Promise.resolve() : new Promise<void>((done) => timers.add({ at: clock + ms, done }));
-  const clamp = (v: number) => Math.min(1, Math.max(0, v));
-  const ease = (p: number) => (p < 0.5 ? 4 * p ** 3 : 1 - (-2 * p + 2) ** 3 / 2);
 
   function gather(m: Mote, now: number) {
     const tx = face.x + m.col * face.cw, ty = face.y + m.row * face.lh, p = (clock - m.delay) / m.time;
@@ -91,7 +87,7 @@ function start() {
       const e = ease(clamp(q)), dx = tx - m.sx, dy = ty - m.sy, k = 2 * e * (1 - e);
       return [m.sx + dx * e - dy * m.bend * k, m.sy + dy * e + dx * m.bend * k];
     };
-    const alpha = shade(m.char, m.row, m.col, now);
+    const alpha = shade(RAMP.indexOf(m.char), m.row, m.col, now);
     if (p < 1) {
       const noise = glyphs.length - NOISE.length + (Math.floor(m.seed * 997 + clock / 90) % NOISE.length);
       const settle = clamp((p - 0.72) / 0.28), glyph = p > 0.86 ? m.glyph : noise;
@@ -110,10 +106,10 @@ function start() {
 
   function land(m: Mote, now: number, box: DOMRect) {
     const e = ease(clamp((clock - landing - m.seed * 260) / (LAND - 300)));
-    const cw = box.width / COLS, tx = box.left + m.col * cw, ty = box.top + (m.row * box.height) / rows.length;
+    const end = fit(box, COLS, rows.length, dpr), cw = end.cw, tx = end.x + m.col * cw, ty = end.y + m.row * end.lh;
     const dx = tx - m.fx, dy = ty - m.fy, k = 2 * e * (1 - e) * 0.22 * (m.seed - 0.2);
     m.x = m.fx + dx * e - dy * k; m.y = m.fy + dy * e + dx * k;
-    stamp(m.glyph, 0, m.x, m.y, 1 + (cw / face.cw - 1) * e, shade(m.char, m.row, m.col, now));
+    stamp(m.glyph, 0, m.x, m.y, 1 + (cw / face.cw - 1) * e, shade(RAMP.indexOf(m.char), m.row, m.col, now));
   }
 
   function frame(now: number) {
@@ -180,6 +176,7 @@ function start() {
     landing = clock;
     stage.classList.add("land");
     root.classList.add("opening");
+    document.dispatchEvent(new Event("introland"));
     await sleep(LAND);
     finish();
   }

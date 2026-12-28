@@ -29,7 +29,7 @@ const t = copy[Astro.props.lang as Lang].intro;
   @media (pointer: coarse) { #intro .coarse { display: inline; } #intro .fine { display: none; } }
 
   /* Message box: a small version of the page's terminal windows */
-  .box { position: absolute; visibility: hidden; border: 1px solid var(--green); border-radius: 9px; background: var(--panel); overflow: hidden; box-shadow: 0 14px 40px light-dark(#25323a22, #0009); white-space: nowrap; }
+  #intro .box { position: absolute; visibility: hidden; border: 1px solid var(--green); border-radius: 9px; background: var(--panel); overflow: hidden; box-shadow: 0 14px 40px light-dark(#25323a22, #0009); white-space: nowrap; }
   .box .title { height: 32px; background: var(--head); border-bottom: 1px solid var(--line); color: var(--dim); font-size: 13px; line-height: 31px; text-align: center; }
   .box .say { display: flex; align-items: center; height: calc(100% - 32px); min-height: 80px; padding: 0 22px; font: 700 34px/1.4 var(--mono); color: var(--strong); white-space: pre; }
   .box .say[lang="ar"] { font-family: "Noto Kufi Arabic", var(--sans); }
@@ -39,8 +39,6 @@ const t = copy[Astro.props.lang as Lang].intro;
   .box .say.idle i { animation: blink 1s step-end infinite; }
 
   .intro .portrait { opacity: 0; }
-  .intro.opening .win { animation: open .42s calc(.18s + var(--i) * 90ms) cubic-bezier(.2, .9, .3, 1) both; }
-  @keyframes open { from { opacity: 0; transform: translateY(14px) scale(.95); } }
   @keyframes appear { from { opacity: 0; } }
   @media print { #intro { display: none !important; } }
 </style>
