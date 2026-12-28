@@ -53,3 +53,14 @@ test("the intro is decorative and only opens the home pages", () => {
     assert.doesNotMatch(read(file), /<html[^>]*class="[^"]*intro/, file);
   }
 });
+
+test("every figure that a page asks for can be drawn", () => {
+  const source = readFileSync(new URL("../src/scripts/figures.ts", import.meta.url), "utf8");
+  const names = (list) => source.match(new RegExp(`const ${list}\\b.*?= \\{(.*)\\};`))[1];
+  const known = new Set([...names("FIXED").split(",").map((name) => name.trim()), ...[...names("WORDS").matchAll(/(\w+): word/g)].map((m) => m[1])]);
+  for (const file of html) {
+    const wanted = [...read(file).matchAll(/data-(?:figure|shape)="([^"]+)"/g)].flatMap((m) => m[1].split(" "));
+    assert.ok(wanted.length, file);
+    for (const name of wanted) assert.ok(known.has(name), `${file} asks for "${name}"`);
+  }
+});
