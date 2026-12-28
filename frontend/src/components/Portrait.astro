@@ -13,7 +13,7 @@ const t = copy[Astro.props.lang as Lang].portrait;
   <button class="flip needs-js" type="button" aria-expanded="false" aria-controls="portrait-back" aria-label={t.flip} title={t.flip} data-flip={t.flip} data-back={t.back}></button>
   <div class="back" id="portrait-back" hidden>
     <p class="accent">{t.title}</p>
-    <dl class="kv">{t.rows.map(([k, v]) => <Fragment><dt>{k}</dt><dd>{v}</dd></Fragment>)}</dl>
+    <dl class="kv">{t.rows.map(([k, v]) => <Fragment><dt>{k}</dt><dd dir="ltr">{v}</dd></Fragment>)}</dl>
   </div>
 </div>
 <script src="../scripts/portrait.ts"></script>

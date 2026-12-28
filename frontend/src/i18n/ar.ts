@@ -20,7 +20,7 @@ export const ar: Copy = {
     flip: "اعرض كيف يعمل هذا الموقع",
     back: "اعرض الصورة",
     title: "كيف يعمل هذا الموقع",
-    rows: [["الصفحات", "ثابتة، بـ Astro"], ["الاستضافة", "Amazon S3 وCloudFront"], ["DNS والسيرة الذاتية", "Cloudflare"], ["البنية التحتية", "Terraform"], ["النشر", "GitHub Actions"]],
+    rows: [["الصفحات", "Astro"], ["الاستضافة", "S3, CloudFront"], ["السيرة الذاتية", "Cloudflare"], ["البنية التحتية", "Terraform"], ["النشر", "GitHub Actions"]],
   },
   facts: [["التخصص", "مهندس برمجيات، الأنظمة الخلفية والسحابية"], ["الاسم", "عبد الرحمن طارق"], ["الدراسة", "هندسة البرمجيات، EPN"], ["التخرج", "أواخر 2027 أو أوائل 2028"], ["الموقع", "كيتو، الإكوادور (UTC−5)"], ["اللغات", "العربية، الإنجليزية، الإسبانية"], ["الشهادات", "AWS Cloud Practitioner، AWS AI Practitioner، PCAP"], ["التقنيات", "Java، Jakarta Servlets، Python، FastAPI، PostgreSQL، Docker، Azure DevOps"]],
   about: {

@@ -124,14 +124,19 @@ const face: Figure = {
 const cloud: Figure = {
   cols: COLS, rows: 52,
   draw(frame, t) {
-    const puffs = [[-11.5, 4, 10.6], [0, -5, 15], [12, 3, 10.9]];
+    // On a phone the portrait is too small for the specs to sit inside the cloud, so the cloud
+    // moves up and the specs are printed underneath it, still inside the portrait.
+    const width = document.getElementById("portrait")?.clientWidth ?? 999;
+    const small = width < 400, narrow = width < 480;
+    const puffs = small ? [[-8.2, -9, 7.6], [0, -14.2, 10.4], [8.6, -9.2, 7.8]] : [[-11.5, 4, 10.6], [0, -5, 15], [12, 3, 10.9]];
+    const body = small ? 10 : narrow ? 17.5 : 12, top = small ? -11 : narrow ? -4 : 0, floor = small ? -1 : narrow ? 18 : 14;
     for (let r = 0; r < 52; r++) for (let c = 0; c < COLS; c++) {
       const x = (c + 0.5 - COLS / 2) * 0.6, y = r + 0.5 - 26;
       let inside = -99;
       puffs.forEach(([px, py, size], i) => { inside = Math.max(inside, size + 0.35 * Math.sin(t * 0.9 + i * 2) - Math.hypot(x - px, y - py)); });
-      // The space between the puffs is filled, which leaves room for text.
-      if (Math.abs(x) < 12 && y > 0) inside = Math.max(inside, 12 - Math.abs(x) + 2);
-      inside = Math.min(inside, 14 - y);
+      // The space between the puffs is filled, which leaves room for text on a wide screen.
+      if (Math.abs(x) < body && y > top) inside = Math.max(inside, body - Math.abs(x) + 2);
+      inside = Math.min(inside, floor - y);
       if (inside < 0 || inside > 2.7) continue;
       frame.glyph[r * COLS + c] = 1 + Math.round(clamp(1 - inside / 2.8 + 0.12 * Math.sin(x * 0.5 - t * 2)) * 12);
       frame.heat[r * COLS + c] = 0.5;
