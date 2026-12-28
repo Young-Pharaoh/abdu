@@ -1,0 +1,6 @@
+---
+// The command that produced a section. Decorative: the heading below it says the same in plain language.
+interface Props { cmd: string }
+const { cmd } = Astro.props;
+---
+<p class="cmd" aria-hidden="true"><span class="accent">abdu@quito:~$</span> <span data-type={cmd}>{cmd}</span></p>
