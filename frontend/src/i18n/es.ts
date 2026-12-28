@@ -2,11 +2,14 @@ import type { Copy } from "./en";
 
 export const es: Copy = {
   htmlLang: "es",
+  dir: "ltr",
+  name: "Abdu Tarek",
+  comma: ", ",
   title: "Abdu Tarek, Ingeniero de Software (Backend y Cloud)",
   description: "Estudiante de Ingeniería de Software en Quito. Construyo sistemas backend en Java y Python y automatizo trabajo que antes tomaba días.",
   skip: "Ir al contenido",
   nav: { projects: "Proyectos", skills: "Habilidades", experience: "Experiencia", certifications: "Certificaciones", contact: "Contacto", cv: "Descargar CV", home: "Inicio" },
-  switchLang: { label: "English", aria: "View this page in English" },
+  switchLang: { label: "Español", aria: "Ver esta página en español" },
   theme: { toLight: "Modo claro", toDark: "Modo oscuro" },
   clock: "Quito",
   intro: { skip: "Haz clic o presiona una tecla para saltar", skipTouch: "Toca para saltar" },

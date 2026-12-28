@@ -25,11 +25,13 @@ onPage("#project-tabs", (signal) => {
   addEventListener("resize", queue, { signal });
 
   document.addEventListener("keydown", (event) => {
-    if (event.metaKey || event.ctrlKey || event.altKey || (event.key !== "j" && event.key !== "k")) return;
+    // The same two keys on an Arabic keyboard type ت and ن.
+    const way = { j: 1, ت: 1, k: -1, ن: -1 }[event.key];
+    if (event.metaKey || event.ctrlKey || event.altKey || !way) return;
     const section = document.getElementById("projects")!.getBoundingClientRect();
     // From outside the section, the first press goes to the nearest project.
     const inside = section.top < innerHeight * 0.4 && section.bottom > innerHeight * 0.6;
-    const next = inside ? current + (event.key === "j" ? 1 : -1) : current;
+    const next = inside ? current + way : current;
     projects[Math.min(projects.length - 1, Math.max(0, next))].scrollIntoView({ block: "center", behavior: still.matches ? "instant" : "smooth" });
   }, { signal });
   update();

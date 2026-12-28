@@ -2,26 +2,27 @@
 import "@fontsource-variable/jetbrains-mono/wght.css";
 import "@fontsource/ibm-plex-sans/latin-400.css";
 import "@fontsource/ibm-plex-sans/latin-600.css";
+import "@fontsource/ibm-plex-sans-arabic/arabic-400.css";
+import "@fontsource/ibm-plex-sans-arabic/arabic-600.css";
 import "../styles/global.css";
 import { ClientRouter } from "astro:transitions";
-import { copy, other, path } from "../i18n";
+import { copy, langs, path } from "../i18n";
 import { site, type Lang } from "../data/site";
 
 interface Props { lang: Lang; page?: string; title: string; description: string; noindex?: boolean; intro?: boolean }
 const { lang, page = "", title, description, noindex = false, intro = false } = Astro.props;
 const t = copy[lang];
 const home = path(lang);
-const alt = other(lang);
 const abs = (p: string) => new URL(p, Astro.site).href;
 const cv = site.cv[lang];
 const person = {
-  "@context": "https://schema.org", "@type": "Person", name: site.fullName, alternateName: site.name,
+  "@context": "https://schema.org", "@type": "Person", name: site.fullName, alternateName: [...new Set([site.name, t.name])],
   url: abs("/"), email: `mailto:${site.email}`, sameAs: [site.github, site.linkedin],
   jobTitle: copy.en.about.role, knowsLanguage: ["ar", "en", "es"],
 };
 ---
 <!doctype html>
-<html lang={t.htmlLang} transition:animate="none">
+<html lang={t.htmlLang} dir={t.dir} transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -30,8 +31,7 @@ const person = {
     {noindex ? <meta name="robots" content="noindex" /> : (
       <Fragment>
         <link rel="canonical" href={abs(path(lang, page))} />
-        <link rel="alternate" hreflang="en" href={abs(path("en", page))} />
-        <link rel="alternate" hreflang="es" href={abs(path("es", page))} />
+        {langs.map((l) => <link rel="alternate" hreflang={l} href={abs(path(l, page))} />)}
         <link rel="alternate" hreflang="x-default" href={abs(path("en", page))} />
       </Fragment>
     )}
@@ -70,7 +70,7 @@ const person = {
     <slot name="before" />
     <a class="skip" href="#main">{t.skip}</a>
     <header class="bar">
-      <a class="brand" href={home}>abdu.online</a>
+      <a class="brand" href={home} lang="en">abdu.online</a>
       <nav aria-label={t.nav.home}>
         <a href={`${home}#projects`}>{t.nav.projects}</a>
         <a href={`${home}#skills`}>{t.nav.skills}</a>
@@ -81,13 +81,13 @@ const person = {
       </nav>
       <div class="end">
         <span class="clock needs-js">{t.clock} <time id="clock"></time></span>
-        <a href={path(alt, page)} hreflang={alt} lang={alt} aria-label={t.switchLang.aria}>{t.switchLang.label}</a>
+        {langs.filter((l) => l !== lang).map((l) => <a href={path(l, page)} hreflang={l} lang={l} aria-label={copy[l].switchLang.aria}>{copy[l].switchLang.label}</a>)}
         <button id="theme" class="needs-js" type="button" data-light={t.theme.toLight} data-dark={t.theme.toDark}>{t.theme.toLight}</button>
       </div>
     </header>
     <main id="main"><slot /></main>
     <footer>
-      <span>© {new Date().getFullYear()} {site.name}. {t.footer.rights}</span>
+      <span>© {new Date().getFullYear()} {t.name}. {t.footer.rights}</span>
       <a href={site.repo}>{t.footer.source}</a>
     </footer>
     <script src="../scripts/chrome.ts"></script>

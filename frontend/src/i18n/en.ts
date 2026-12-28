@@ -2,10 +2,15 @@ import type { Slug } from "../data/projects";
 
 export interface Copy {
   htmlLang: string;
+  dir: "ltr" | "rtl";
+  name: string;
+  /** What separates the items of a list inside a line. */
+  comma: string;
   title: string;
   description: string;
   skip: string;
   nav: { projects: string; skills: string; experience: string; certifications: string; contact: string; cv: string; home: string };
+  /** The link that other languages show to this one. */
   switchLang: { label: string; aria: string };
   theme: { toLight: string; toDark: string };
   clock: string;
@@ -28,11 +33,14 @@ export interface Copy {
 
 export const en: Copy = {
   htmlLang: "en",
+  dir: "ltr",
+  name: "Abdu Tarek",
+  comma: ", ",
   title: "Abdu Tarek, Software Engineer (Backend & Cloud)",
   description: "Software engineering student in Quito who builds backend systems in Java and Python and automates work that used to take days.",
   skip: "Skip to content",
   nav: { projects: "Projects", skills: "Skills", experience: "Experience", certifications: "Certifications", contact: "Contact", cv: "Download CV", home: "Home" },
-  switchLang: { label: "Español", aria: "Ver esta página en español" },
+  switchLang: { label: "English", aria: "View this page in English" },
   theme: { toLight: "Light mode", toDark: "Dark mode" },
   clock: "Quito",
   intro: { skip: "Click or press any key to skip", skipTouch: "Tap to skip" },

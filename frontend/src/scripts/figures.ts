@@ -236,14 +236,15 @@ const heart: Figure = {
   },
 };
 
-/** SIGPROVENT: production and sales going up. */
+/** SIGPROVENT: production and sales going up, in the direction the page is read. */
 const bars: Figure = {
   cols: COLS, rows: 52,
   draw(frame, t) {
-    begin(frame, -0.5 + 0.34 * Math.sin(t * 0.5), 0.34);
+    const way = document.documentElement.dir === "rtl" ? -1 : 1;
+    begin(frame, (-0.5 + 0.34 * Math.sin(t * 0.5)) * way, 0.34);
     [9, 15, 12, 22, 31].forEach((full, i) => {
       const h = (full * (0.93 + 0.07 * Math.sin(t * 1.5 + i * 1.3)) * smooth((t - i * 0.1 + 0.5) / 0.7)) / 2 + 0.6;
-      block(-15.6 + i * 7.8, 17 - h, 0, 2.9, h, 2.9, (_u, _v, light) => [light, i === 4 ? 1 : 0]);
+      block((-15.6 + i * 7.8) * way, 17 - h, 0, 2.9, h, 2.9, (_u, _v, light) => [light, i === 4 ? 1 : 0]);
     });
   },
 };
