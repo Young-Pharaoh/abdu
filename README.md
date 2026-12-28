@@ -6,7 +6,7 @@ I keep the code public so you can see how I made the site. All rights are reserv
 
 ## How I built the site
 
-I generate the pages with Astro and TypeScript. English is at `/`, and Spanish is under `/es/`. The pages and the CV download work without JavaScript. I add small scripts for the theme switch, the opening animation, the ASCII portrait and the project tabs. Changing language swaps the page in place, so the theme stays put.
+I generate the pages with Astro and TypeScript. English is at `/`, and Spanish is under `/es/`. The pages and the CV download work without JavaScript. I add small scripts for the theme switch, the opening animation and the characters: the ones that form my portrait follow you down the page and become a figure for each section. I render the figures as text, without a 3D library. Changing language swaps the page in place, so the theme stays put.
 
 I keep the facts in [`abdu-profile.md`](abdu-profile.md). The tests check the site against that file. I write the page text in `frontend/src/i18n/`, and the case studies in `frontend/src/content/cases/`.
 
@@ -32,7 +32,8 @@ npm run check:launch   # list what is still missing before going live
 | Path | What it holds |
 |---|---|
 | `abdu-profile.md` | The Master Profile that I check the site's facts against |
-| `frontend/src/data/` | Projects, links and the ASCII portrait |
+| `frontend/src/data/` | Projects, links, the ASCII portrait and the map of Ecuador |
+| `frontend/src/scripts/` | The figures (`figures.ts`), how the characters move (`cast.ts`) and how text appears (`print.ts`) |
 | `frontend/src/i18n/` | All page text, in English and Spanish |
 | `frontend/src/content/cases/` | Case studies |
 | `infra/` | How I host the site on AWS |
