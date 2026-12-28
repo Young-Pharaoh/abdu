@@ -12,7 +12,8 @@
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^5.3.1",
     "@fontsource/ibm-plex-sans": "^5.3.1",
-    "@fontsource/noto-kufi-arabic": "^5.3.1",
+    "@fontsource/ibm-plex-sans-arabic": "^6.0.0",
+    "@fontsource/noto-kufi-arabic": "5.0.18",
     "astro": "^7.5.3"
   },
   "devDependencies": {

@@ -1,0 +1,7 @@
+---
+// A list inside a line of text. In Arabic each item is isolated, so that the list runs from right to left
+// even when all of its items are in English. The Arabic comma tells the two kinds of list apart.
+interface Props { text: string }
+const parts = Astro.props.text.split("، ");
+---
+{parts.length > 1 ? parts.map((part, i) => <Fragment>{i > 0 && "، "}<bdi>{part}</bdi></Fragment>) : Astro.props.text}

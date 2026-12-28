@@ -1,3 +1,11 @@
+/* Arabic headings and labels. The package stays at 5.0.18: later ones place the dots of a final ي in a way that
+   some WebKit browsers get wrong, which turns it into ى. */
+@font-face { font-family: "Noto Kufi Arabic"; font-weight: 400; font-display: swap; src: url("@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-arabic-400-normal.woff2") format("woff2"); unicode-range: U+20, U+600-6FF; }
+@font-face { font-family: "Noto Kufi Arabic"; font-weight: 700; font-display: swap; src: url("@fontsource/noto-kufi-arabic/files/noto-kufi-arabic-arabic-700-normal.woff2") format("woff2"); unicode-range: U+20, U+600-6FF; }
+/* It has no punctuation, and that of a monospaced font would float away from the words. */
+@font-face { font-family: "Arabic Marks"; font-weight: 400; font-display: swap; src: url("@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-400-normal.woff2") format("woff2"); unicode-range: U+21, U+28-29, U+2C, U+2E, U+3A; }
+@font-face { font-family: "Arabic Marks"; font-weight: 700; font-display: swap; src: url("@fontsource/ibm-plex-sans/files/ibm-plex-sans-latin-600-normal.woff2") format("woff2"); unicode-range: U+21, U+28-29, U+2C, U+2E, U+3A; }
+
 /* Registered as colors so that they can change gradually when the last section reverses them. */
 @property --bg { syntax: "<color>"; inherits: true; initial-value: #0b0f14; }
 @property --panel { syntax: "<color>"; inherits: true; initial-value: #10161d; }
@@ -20,12 +28,23 @@
   --strong: light-dark(#0b1419, #f2f6f9);
   --green: light-dark(#0b6e46, #4ade94);
   --cyan: light-dark(#0a6480, #5cc8e0);
-  --mono: "JetBrains Mono Variable", ui-monospace, Menlo, Consolas, monospace;
+  --code: "JetBrains Mono Variable", ui-monospace, Menlo, Consolas, monospace;
+  --mono: var(--code);
   --sans: "IBM Plex Sans", system-ui, sans-serif;
   --page: min(1440px, 100vw - 2 * var(--gutter));
   --gutter: clamp(18px, 4vw, 56px);
   --bar: 60px;
+  /* 1 when text runs to the right, -1 when it runs to the left */
+  --way: 1;
 }
+/* Arabic letters come from fonts of their own. Latin ones, in names and code, look the same in every language. */
+[lang="ar"] {
+  --mono: "Noto Kufi Arabic", "Arabic Marks", var(--code);
+  --sans: "IBM Plex Sans Arabic", "IBM Plex Sans", system-ui, sans-serif;
+}
+[lang="en"] { --mono: var(--code); }
+[lang] { font-family: var(--mono); }
+[dir="rtl"] { --way: -1; }
 :root[data-theme="light"] { color-scheme: light; }
 :root[data-theme="dark"] { color-scheme: dark; }
 /* Reverse video, the way a terminal highlights: the last section swaps ink and paper. */
@@ -55,8 +74,8 @@ a { color: var(--cyan); text-underline-offset: 4px; text-decoration-thickness: 1
 .prose.large { font-size: clamp(18px, 1.5vw, 22px); max-width: 54ch; }
 .dim { color: var(--dim); }
 .accent { color: var(--green); }
-.skip { position: absolute; left: -999px; }
-.skip:focus { left: 14px; top: 8px; z-index: 6; background: var(--bg); padding: 8px 12px; }
+.skip { position: absolute; inset-inline-start: -999px; }
+.skip:focus { inset-inline-start: 14px; top: 8px; z-index: 6; background: var(--bg); padding: 8px 12px; }
 
 /* The characters live behind the page and in front of its background. See scripts/cast.ts. */
 #cast { position: fixed; inset: 0 auto auto 0; width: 100%; height: 100vh; height: 100lvh; z-index: -1; pointer-events: none; color: var(--strong); outline: 0 solid var(--green); }
@@ -78,33 +97,36 @@ a:not([class]):hover { background: var(--green); color: var(--bg); text-decorati
 .bar a, .bar button { font: inherit; color: var(--text); background: none; border: 0; text-decoration: none; padding: 5px 9px; cursor: pointer; white-space: nowrap; }
 .bar nav a[aria-current], .bar a:hover, .bar button:hover { background: var(--green); color: var(--bg); }
 .bar nav { display: flex; flex-wrap: wrap; }
-.bar .brand { font-weight: 800; color: var(--green); margin-left: -9px; }
-.bar .end { margin: 0 -9px 0 auto; display: flex; flex-wrap: wrap; align-items: center; }
+.bar .brand { font-weight: 800; color: var(--green); margin-inline-start: -9px; }
+.bar .end { margin-inline: auto -9px; display: flex; flex-wrap: wrap; align-items: center; }
 .bar .clock { padding: 0 9px; color: var(--dim); }
 
 /* Commands */
-.cmd { font-weight: 500; color: var(--strong); margin-bottom: 18px; min-height: 1.6em; overflow-wrap: anywhere; }
+.cmd { width: fit-content; font-family: var(--code); font-weight: 500; color: var(--strong); margin-bottom: 18px; min-height: 1.6em; overflow-wrap: anywhere; }
 .caret, .typing::after { content: ""; display: inline-block; width: .6em; height: 1.15em; background: var(--green); vertical-align: text-bottom; }
+.typing::after { margin-inline-end: -.6em; }
 .caret { animation: blink 1.1s step-end infinite; }
 @keyframes blink { 50% { opacity: 0; } }
 
 /* Output appears line by line, without fading, as a terminal prints it */
 .waiting:not(.printed) > * { opacity: 0; }
 .printed > * { animation: print .34s calc(var(--n) * 65ms) steps(5) backwards; }
+[dir="rtl"] .printed > * { animation-name: print-rtl; }
 @keyframes print { from { opacity: 0; clip-path: inset(0 100% 0 0); } 1% { opacity: 1; } to { opacity: 1; clip-path: inset(0 0 0 0); } }
+@keyframes print-rtl { from { opacity: 0; clip-path: inset(0 0 0 100%); } 1% { opacity: 1; } to { opacity: 1; clip-path: inset(0 0 0 0); } }
 
 main > section, main > .pair { width: var(--page); margin-inline: auto; padding-block: clamp(80px, 13vh, 150px); }
 
 /* First screen */
 main > .hero { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 72px); align-items: center; min-height: calc(100svh - var(--bar)); padding-block: 12px 28px; }
-h1 { font-size: clamp(64px, min(11.4vw, 21vh), 190px); line-height: .84; letter-spacing: -0.07em; margin-left: -0.04em; }
+h1 { font-size: clamp(64px, min(11.4vw, 21vh), 190px); line-height: .84; letter-spacing: -0.07em; margin-inline-start: -0.04em; }
 .hero h1 span { display: block; }
 .kv > div { display: grid; grid-template-columns: 11ch minmax(0, 1fr); gap: 0 18px; }
 .kv dt { color: var(--green); }
 .hero .kv { display: grid; gap: 4px; margin: clamp(20px, 3.4vh, 38px) 0 clamp(20px, 3.2vh, 34px); font-size: 14.5px; }
 .portrait { container-type: inline-size; position: relative; width: min(100%, (100svh - var(--bar) - 40px) * .877); aspect-ratio: 45.6 / 52; justify-self: center; }
 .portrait > [data-figure] { position: absolute; inset: 0; }
-.portrait pre { font: 500 calc(100cqw / 76 / 0.6) / 1 var(--mono); font-variant-ligatures: none; color: var(--strong); overflow: hidden; }
+.portrait pre { font: 500 calc(100cqw / 76 / 0.6) / 1 var(--code); font-variant-ligatures: none; color: var(--strong); overflow: hidden; }
 .portrait pre.on-dark { display: none; }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme]) .portrait pre.on-dark { display: block; }
@@ -134,7 +156,7 @@ main > .projects { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0
 .projects .side h2 { margin-bottom: 10px; }
 .projects .side .cmd { margin-bottom: 12px; }
 .projects .side .figure { flex: 1; min-height: 0; margin-block: 6px 18px; }
-#project-tabs { display: flex; flex-wrap: wrap; gap: 2px 6px; margin-left: -9px; }
+#project-tabs { display: flex; flex-wrap: wrap; gap: 2px 6px; margin-inline-start: -9px; }
 #project-tabs a { padding: 3px 9px; color: var(--dim); text-decoration: none; }
 #project-tabs a:hover { color: var(--strong); background: none; }
 #project-tabs a[aria-current] { background: var(--green); color: var(--bg); font-weight: 700; }
@@ -159,13 +181,13 @@ main > .flip-sides { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); }
 .dates { margin-top: 14px; }
 
 table { width: 100%; border-collapse: collapse; }
-th, td { text-align: left; vertical-align: baseline; font-weight: 400; padding: 17px 20px 17px 0; border-top: 1px solid var(--line); }
+th, td { text-align: start; vertical-align: baseline; font-weight: 400; padding-block: 17px; padding-inline: 0 20px; border-top: 1px solid var(--line); }
 tbody tr:last-child > * { border-bottom: 1px solid var(--line); }
 tbody th { color: var(--strong); font-size: clamp(18px, 1.7vw, 24px); font-weight: 800; letter-spacing: -0.03em; }
-td:last-child { color: var(--dim); padding-right: 0; }
+td:last-child { color: var(--dim); padding-inline-end: 0; }
 tbody tr:hover > * { background: var(--green); color: var(--bg); border-color: var(--green); }
-tbody tr:hover > th { box-shadow: -14px 0 0 var(--green); }
-tbody tr:hover > td:last-child { box-shadow: 14px 0 0 var(--green); }
+tbody tr:hover > th { box-shadow: calc(-14px * var(--way)) 0 0 var(--green); }
+tbody tr:hover > td:last-child { box-shadow: calc(14px * var(--way)) 0 0 var(--green); }
 
 .pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 60px clamp(32px, 6vw, 110px); }
 .pair h2 { font-size: clamp(30px, 3.4vw, 52px); }
@@ -209,6 +231,7 @@ footer { width: var(--page); margin: 22px auto; display: flex; flex-wrap: wrap; 
 .next:hover b { color: var(--green); }
 
 main > .missing { min-height: calc(92svh - var(--bar)); padding-block: 40px; }
+.missing .pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
 .missing .figure { height: min(44svh, 26vw); min-height: 130px; margin: 20px 0 50px; }
 .missing :is(h1, h2) { font-size: clamp(26px, 3vw, 44px); line-height: 1.05; letter-spacing: -0.045em; margin: 0 0 12px; }
 
@@ -217,9 +240,12 @@ main > .missing { min-height: calc(92svh - var(--bar)); padding-block: 40px; }
   html { scroll-padding-top: 0; }
   .bar { position: sticky; top: 0; z-index: 5; min-height: var(--bar); padding: 0; background: var(--bg); box-shadow: 0 0 0 100vmax var(--bg); clip-path: inset(0 -100vmax); }
 }
-/* Keeps the bar on one line in narrower desktop windows */
-@media (max-width: 1150px) { .bar .clock { display: none; } }
-@media (min-width: 901px) and (max-width: 1040px) { .bar { font-size: 13px; } .bar a, .bar button { padding-inline: 6px; } }
+/* Keeps the bar on one line in narrower desktop windows. Spanish is the longest. */
+@media (max-width: 1230px) { .bar .clock { display: none; } }
+@media (min-width: 901px) and (max-width: 1110px) { .bar { font-size: 13px; } .bar a, .bar button { padding-inline: 6px; } }
+@media (min-width: 901px) and (max-width: 985px) { .bar { font-size: 12.5px; } .bar a, .bar button { padding-inline: 3px; } }
+/* and the languages beside the name on phones */
+@media (max-width: 400px) { .bar .end { margin-inline-end: -4px; } .bar .end :is(a, button) { padding-inline: 4px; } }
 /* Short desktop windows */
 @media (min-width: 901px) and (max-height: 760px) { .hero .kv { font-size: 13px; gap: 1px; } .keys { display: none; } }
 @media (max-width: 900px) {
@@ -254,6 +280,24 @@ main > .missing { min-height: calc(92svh - var(--bar)); padding-block: 40px; }
   .case .text h2 { margin-top: 48px; }
   .next { order: 2; }
 }
+
+/* Arabic letters join, so any spacing between them would break the words. They also reach higher and lower than Latin letters. */
+:lang(ar) { letter-spacing: 0 !important; }
+:is(h1, h2, h3):lang(ar) { line-height: 1.35; }
+.hero h1:lang(ar) { font-size: clamp(64px, min(9.6vw, 17vh), 160px); line-height: 1.26; margin-inline-start: 0; }
+.statement:lang(ar) { line-height: 1.6; }
+.delta:lang(ar) { line-height: 1.5; }
+.prose:lang(ar), .case .text p:lang(ar) { line-height: 1.85; }
+/* The bold letters are already there for the greeting, so this one word needs no other file. */
+.bar a[lang="ar"] { font-family: var(--mono); font-weight: 700; }
+/* The longest command fits on one line on phones: the second line of a broken one would start at the wrong side. */
+[dir="rtl"] .cmd { font-size: min(15px, (100vw - 2 * var(--gutter)) / 26.5); }
+/* Keeps English names in one piece, because the halves of a broken one would be at opposite ends of the lines */
+[dir="rtl"] bdi { display: inline-block; }
+/* While a word is decoded, a stand-in is drawn over it. The word keeps its place, because Arabic letters differ in width. */
+[data-code] { position: relative; visibility: hidden; }
+[data-code]::before { content: attr(data-code); position: absolute; inset-block-start: 0; inset-inline-start: 0; line-height: normal; white-space: nowrap; visibility: visible; }
+.statement [data-code]::before { color: var(--dim); opacity: .5; }
 
 @media (prefers-reduced-motion: no-preference) {
   :root { transition: --bg .5s, --panel .5s, --line .5s, --text .5s, --dim .5s, --strong .5s, --green .5s, --cyan .5s; }

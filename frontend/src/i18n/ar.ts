@@ -1,0 +1,76 @@
+import type { Copy } from "./en";
+
+// Product and tool names stay in English. Commands do too, as they would in a real terminal.
+export const ar: Copy = {
+  htmlLang: "ar",
+  dir: "rtl",
+  name: "عبده طارق",
+  comma: "، ",
+  title: "عبده طارق، مهندس برمجيات (الأنظمة الخلفية والسحابية)",
+  description: "طالب هندسة برمجيات في كيتو. أبني الأنظمة الخلفية (Backend) باستخدام Java وPython، وأؤتمت مهام كانت تستغرق أيامًا.",
+  skip: "انتقل إلى المحتوى",
+  nav: { projects: "المشاريع", skills: "المهارات", experience: "الخبرة", certifications: "الشهادات", contact: "التواصل", cv: "السيرة الذاتية (بالإنجليزية)", home: "الرئيسية" },
+  switchLang: { label: "العربية", aria: "عرض هذه الصفحة بالعربية" },
+  theme: { toLight: "الوضع الفاتح", toDark: "الوضع الداكن" },
+  clock: "كيتو",
+  intro: { skip: "انقر أو اضغط أي مفتاح للتخطي", skipTouch: "المس الشاشة للتخطي" },
+  cmd: { who: "neofetch", about: "cat about.md", projects: "projects/", experience: "cat experience/iqvia.md", skills: "column -t skills.txt", certifications: "ls certifications/", learning: "ls learning/", me: "cat why.md", contact: "cat contact.txt" },
+  portrait: {
+    alt: "صورة عبده طارق مرسومة برموز ASCII، بنظارة ولحية",
+    flip: "اعرض كيف يعمل هذا الموقع",
+    back: "اعرض الصورة",
+    title: "كيف يعمل هذا الموقع",
+    rows: [["الصفحات", "ثابتة، بـ Astro"], ["الاستضافة", "Amazon S3 وCloudFront"], ["DNS والسيرة الذاتية", "Cloudflare"], ["البنية التحتية", "Terraform"], ["النشر", "GitHub Actions"]],
+  },
+  facts: [["التخصص", "مهندس برمجيات، الأنظمة الخلفية والسحابية"], ["الاسم", "عبد الرحمن طارق"], ["الدراسة", "هندسة البرمجيات، EPN"], ["التخرج", "أواخر 2027 أو أوائل 2028"], ["الموقع", "كيتو، الإكوادور (UTC−5)"], ["اللغات", "العربية، الإنجليزية، الإسبانية"], ["الشهادات", "AWS Cloud Practitioner، AWS AI Practitioner، PCAP"], ["التقنيات", "Java، Jakarta Servlets، Python، FastAPI، PostgreSQL، Docker، Azure DevOps"]],
+  about: {
+    title: "نبذة عني",
+    role: "مهندس برمجيات، الأنظمة الخلفية والسحابية",
+    intro: "أدرس هندسة البرمجيات في كيتو. أبني الأنظمة الخلفية وأؤتمت الأجزاء المملة من عمل الآخرين، وغالبًا ما أستخدم Java وPython.",
+    open: "",
+  },
+  experience: {
+    title: "خبرتي في IQVIA",
+    before: "أيام", after: "دقائق", result: "أكثر من 10,000 سجل،",
+    body: "خلال تدريبي في التحقق من البيانات وأتمتتها، طوّرت بلغة Python الأداة الجغرافية المكانية التي أتمتت مراجعة قاعدة البيانات الوطنية للشركة.",
+    dates: "من أبريل إلى سبتمبر 2026",
+  },
+  certifications: {
+    title: "الشهادات",
+    items: [["AI Practitioner", "AWS Certified"], ["Cloud Practitioner", "AWS Certified"], ["PCAP، Python", "OpenEDG Python Institute"], ["الإنجليزية C2", "EF SET، 73/100"]],
+  },
+  projects: {
+    title: "المشاريع", detail: "تفاصيل المشروع", list: "المشاريع", keys: "j / k للتنقل",
+    caseStudy: "اقرأ دراسة الحالة", source: "الكود المصدري", live: "التطبيق المباشر (بالإسبانية)",
+    items: {
+      skillswap: { what: "منصة ويب يسجّل فيها الناس المهارات التي يمكنهم تعليمها والمهارات التي يريدون تعلّمها، ثم يجد بعضهم بعضًا.", mine: "مشروع جماعي. أعددت مسار Azure DevOps الذي يختبر المنصة وينشرها، وربطتها بقاعدة بياناتها، وبنيت نموذج بيانات المهارات." },
+      braillescript: { what: "يحوّل النص الإسباني إلى كتابة برايل يمكنك رؤيتها على الشاشة، أو تصديرها بصيغة PNG أو PDF، أو طباعتها معكوسة لثقبها يدويًا.", mine: "مشروع دراسي جماعي. صمّمت وبنيت واجهة API وواجهة المستخدم وإعداد الحاويات." },
+      inventory: { what: "تطبيق سطح مكتب للمخزون والمبيعات لمتجر عائلي صغير، بالإسبانية والعربية، مع تخطيط كامل من اليمين إلى اليسار.", mine: "مشروع فردي، فيه أكثر من 100 اختبار تعمل على قواعد بيانات حقيقية." },
+      vinyl: { what: "متجر إلكتروني لتصفّح أسطوانات الفينيل وشرائها.", mine: "مشروع جامعي مبني باستخدام Servlets وJSP وفق معمارية MVC، وتُحفظ المنتجات والطلبات فيه عبر JPA." },
+      hellocode: { what: "تطبيق سطح مكتب لتعلّم لغات البرمجة بأسلوب الألعاب، مستوحى من Duolingo وMimo.", mine: "مشروع جماعي بمشاركة 14 مساهمًا. صمّمت وطوّرت واجهته باستخدام JavaFX." },
+      sigprovent: { what: "نظام لإدارة الإنتاج والمبيعات.", mine: "بنيت النظام الخلفي كله: واجهة REST API، ونموذج البيانات، والتحقق من صحة المدخلات، ومعالجة الأخطاء." },
+    },
+  },
+  skills: {
+    title: "المهارات",
+    head: ["المجال", "الأدوات", "أين استخدمتها"],
+    rows: [
+      ["الأنظمة الخلفية", "Java، Jakarta Servlets، Hibernate، FastAPI، Node.js", "SkillSwap، BrailleScript، SIGPROVENT"],
+      ["البيانات", "PostgreSQL، MySQL، SQLite، MongoDB", "SkillSwap، Vinyl Web Store، Inventory System، SIGPROVENT"],
+      ["النشر", "Azure DevOps، Docker، Docker Compose، nginx", "SkillSwap، BrailleScript"],
+      ["الأتمتة", "Python، تصوير البيانات الجغرافية، pytest", "IQVIA، Inventory System"],
+      ["السحابة", "Azure App Service، AWS", "SkillSwap، شهادتان من AWS، هذا الموقع"],
+    ],
+  },
+  me: {
+    title: "لماذا هذا المجال؟",
+    why: "أحب الجانب المنطقي من الأشياء، وأحب حل مشكلات الأعمال بالكود. أصبح امتلاك الخوادم مكلفًا جدًا، ولذلك فإن معرفة كيفية استضافة الأنظمة وتوسيعها من أنفع ما يمكنني تقديمه.",
+    learningTitle: "أتعلّم الآن",
+    learning: ["Go", "Terraform", "Kubernetes", "السحابة، بعمق أكبر", "الذكاء الاصطناعي وتعلّم الآلة، وأين تفيد نماذج LLM في العمل الفعلي"],
+    outside: "بعيدًا عن لوحة المفاتيح، ألعب الشطرنج وأقرأ الكتب وأشاهد الأفلام.",
+  },
+  contact: { title: "التواصل", body: "البريد الإلكتروني أسرع طريقة للتواصل معي. أرد بالعربية أو الإنجليزية أو الإسبانية." },
+  caseStudy: { back: "كل المشاريع", stack: "التقنيات", links: "الروابط", next: "المشروع التالي" },
+  footer: { rights: "جميع الحقوق محفوظة.", source: "كيف بُني هذا الموقع" },
+  notFound: { title: "الصفحة غير موجودة", body: "لا يوجد شيء في هذا العنوان. ربما نُقلت الصفحة.", home: "اذهب إلى الصفحة الرئيسية" },
+};

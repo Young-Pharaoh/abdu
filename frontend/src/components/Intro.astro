@@ -1,7 +1,6 @@
 ---
 // The opening: characters fly in, become the portrait, and it says hello in three languages.
 // Purely decorative. The page underneath is complete, and any key or click skips to it.
-import "@fontsource/noto-kufi-arabic/arabic-700.css";
 import { copy } from "../i18n";
 import type { Lang } from "../data/site";
 const t = copy[Astro.props.lang as Lang].intro;
@@ -10,8 +9,8 @@ const t = copy[Astro.props.lang as Lang].intro;
   <div class="sheet"></div>
   <canvas></canvas>
   <div class="box">
-    <p class="title">abdu@quito: ~</p>
-    <p class="say idle"><b>&gt;</b><span></span><i></i></p>
+    <p class="title" dir="ltr">abdu@quito: ~</p>
+    <p class="say idle" dir="ltr"><b>&gt;</b><span></span><i></i></p>
   </div>
   <p class="hint"><span class="fine">{t.skip}</span><span class="coarse">{t.skipTouch}</span></p>
 </div>

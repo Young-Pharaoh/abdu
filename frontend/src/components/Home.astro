@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import Command from "./Command.astro";
 import Intro from "./Intro.astro";
+import Items from "./Items.astro";
 import Portrait from "./Portrait.astro";
 import Projects from "./Projects.astro";
 import { copy } from "../i18n";
@@ -17,11 +18,11 @@ const cv = site.cv[lang];
     <Portrait lang={lang} />
     <div class="who">
       <Command cmd={t.cmd.who} />
-      <h1 data-decode>{site.name.split(" ").map((part) => <Fragment><span>{part}</span>{" "}</Fragment>)}</h1>
-      <dl class="kv print">{t.facts.map(([k, v]) => <div><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+      <h1 data-decode>{t.name.split(" ").map((part) => <Fragment><span>{part}</span>{" "}</Fragment>)}</h1>
+      <dl class="kv print">{t.facts.map(([k, v]) => <div><dt>{k}</dt><dd><Items text={v} /></dd></div>)}</dl>
       <p class="cta">
         {cv && <a class="main" href={cv}>{t.nav.cv}</a>}
-        <a href={`mailto:${site.email}`}>{site.email}</a>
+        <a href={`mailto:${site.email}`} lang="en" dir="ltr">{site.email}</a>
         <a href={site.github}>GitHub</a>
         <a href={site.linkedin}>LinkedIn</a>
       </p>
@@ -56,7 +57,7 @@ const cv = site.cv[lang];
       <h2 data-decode>{t.skills.title}</h2>
       <table>
         <thead class="visually-hidden"><tr>{t.skills.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
-        <tbody class="print">{t.skills.rows.map(([area, tools, where]) => <tr><th scope="row">{area}</th><td>{tools}</td><td>{where}</td></tr>)}</tbody>
+        <tbody class="print">{t.skills.rows.map(([area, tools, where]) => <tr><th scope="row">{area}</th><td><Items text={tools} /></td><td><Items text={where} /></td></tr>)}</tbody>
       </table>
     </div>
     <div class="figure" data-figure="layers" aria-hidden="true"></div>
@@ -88,12 +89,12 @@ const cv = site.cv[lang];
   </section>
 
   <section class="contact" id="contact">
-    <div class="figure" data-figure="hello hola marhaba" aria-hidden="true"></div>
+    <div class="figure" data-figure={lang === "ar" ? "marhaba hello hola" : "hello hola marhaba"} aria-hidden="true"></div>
     <Command cmd={t.cmd.contact} />
     <h2 class="visually-hidden">{t.contact.title}</h2>
     <p class="prose large">{t.contact.body}</p>
-    <p class="mail"><a href={`mailto:${site.email}`} data-decode>{site.email}</a></p>
+    <p class="mail"><a href={`mailto:${site.email}`} lang="en" dir="ltr" data-decode>{site.email}</a></p>
     <p class="links"><a href={site.linkedin}>LinkedIn</a><a href={site.github}>GitHub</a>{cv && <a href={cv}>{t.nav.cv}</a>}</p>
-    <p class="cmd last" aria-hidden="true"><span class="accent">abdu@quito:~$</span> <span class="caret"></span></p>
+    <p class="cmd last" dir="ltr" aria-hidden="true"><span class="accent">abdu@quito:~$</span> <span class="caret"></span></p>
   </section>
 </Base>

@@ -17,12 +17,12 @@ const { summary, images } = entry.data;
 const featured = projects.filter((p) => p.featured);
 const next = featured[(featured.findIndex((p) => p.slug === project.slug) + 1) % featured.length];
 ---
-<Base lang={lang} page={`projects/${project.slug}/`} title={`${project.name} | Abdu Tarek`} description={summary}>
+<Base lang={lang} page={`projects/${project.slug}/`} title={`${project.name} | ${t.name}`} description={summary}>
   <div class="case">
     <header class="split">
       <div>
         <Command cmd={`cat ${t.cmd.projects}${project.slug}.md`} />
-        <h1 data-decode>{project.name}</h1>
+        <h1 lang="en" data-decode>{project.name}</h1>
         <p class="prose summary">{summary}</p>
       </div>
       <div class="figure" data-figure={project.figure} aria-hidden="true"></div>
@@ -46,6 +46,6 @@ const next = featured[(featured.findIndex((p) => p.slug === project.slug) + 1) %
       ))}
       <div class="text"><Content /></div>
     </article>
-    <a class="next" href={path(lang, `projects/${next.slug}/`)}><span>{t.caseStudy.next}</span> <b>{next.name}</b></a>
+    <a class="next" href={path(lang, `projects/${next.slug}/`)}><span>{t.caseStudy.next}</span> <b lang="en">{next.name}</b></a>
   </div>
 </Base>

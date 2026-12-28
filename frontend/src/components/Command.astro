@@ -1,6 +1,7 @@
 ---
 // The command that produced a section. Decorative: the heading below it says the same in plain language.
+// Terminals run from left to right in every language.
 interface Props { cmd: string }
 const { cmd } = Astro.props;
 ---
-<p class="cmd" aria-hidden="true"><span class="accent">abdu@quito:~$</span> <span data-type={cmd}>{cmd}</span></p>
+<p class="cmd" dir="ltr" aria-hidden="true"><span class="accent">abdu@quito:~$</span> <span data-type={cmd}>{cmd}</span></p>

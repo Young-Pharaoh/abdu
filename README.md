@@ -1,12 +1,12 @@
 # abdu.online
 
-I built this repository as the source of my portfolio, [abdu.online](https://abdu.online). It is a static site in English and Spanish, made with Astro.
+I built this repository as the source of my portfolio, [abdu.online](https://abdu.online). It is a static site in English, Spanish and Arabic, made with Astro.
 
 I keep the code public so you can see how I made the site. All rights are reserved. The code, text, portrait and CV may not be reused without permission.
 
 ## How I built the site
 
-I generate the pages with Astro and TypeScript. English is at `/`, and Spanish is under `/es/`. The pages and the CV download work without JavaScript. I add small scripts for the theme switch, the opening animation and the characters: the ones that form my portrait follow you down the page and become a figure for each section. I render the figures as text, without a 3D library. Changing language swaps the page in place, so the theme stays put.
+I generate the pages with Astro and TypeScript. English is at `/`, Spanish is under `/es/` and Arabic is under `/ar/`, where the whole layout runs from right to left. The pages and the CV download work without JavaScript. I add small scripts for the theme switch, the opening animation and the characters: the ones that form my portrait follow you down the page and become a figure for each section. I render the figures as text, without a 3D library. Changing language swaps the page in place, so the theme stays put.
 
 I keep the facts in [`abdu-profile.md`](abdu-profile.md). The tests check the site against that file. I write the page text in `frontend/src/i18n/`, and the case studies in `frontend/src/content/cases/`.
 
@@ -34,7 +34,7 @@ npm run check:launch   # list what is still missing before going live
 | `abdu-profile.md` | The Master Profile that I check the site's facts against |
 | `frontend/src/data/` | Projects, links, the ASCII portrait and the map of Ecuador |
 | `frontend/src/scripts/` | The figures (`figures.ts`), how the characters move (`cast.ts`) and how text appears (`print.ts`) |
-| `frontend/src/i18n/` | All page text, in English and Spanish |
+| `frontend/src/i18n/` | All page text, in English, Spanish and Arabic |
 | `frontend/src/content/cases/` | Case studies |
 | `infra/` | How I host the site on AWS |
 | `docs/adr/` | Why I made the main decisions |
