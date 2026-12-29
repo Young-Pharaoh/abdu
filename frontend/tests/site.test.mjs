@@ -68,6 +68,13 @@ test("the intro is decorative and only opens the home pages", () => {
   }
 });
 
+test("animations play even when the visitor prefers reduced motion", () => {
+  for (const file of files.filter((f) => /\.(html|js)$/.test(f))) {
+    assert.doesNotMatch(read(file), /prefers-reduced-motion/, file);
+  }
+  for (const file of homes) assert.match(read(file), /classList\.add\("intro"\)/, file);
+});
+
 test("every figure that a page asks for can be drawn", () => {
   const source = readFileSync(new URL("../src/scripts/figures.ts", import.meta.url), "utf8");
   const names = (list) => source.match(new RegExp(`const ${list}\\b.*?= \\{(.*)\\};`))[1];

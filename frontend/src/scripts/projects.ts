@@ -5,7 +5,6 @@ onPage("#project-tabs", (signal) => {
   const links = [...document.querySelectorAll<HTMLAnchorElement>("#project-tabs a")];
   const projects = links.map((link) => document.querySelector<HTMLElement>(link.hash)!);
   const stage = document.querySelector<HTMLElement>("#projects .side [data-figure]")!;
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
   let current = -1, waiting = 0;
 
   function update() {
@@ -32,7 +31,7 @@ onPage("#project-tabs", (signal) => {
     // From outside the section, the first press goes to the nearest project.
     const inside = section.top < innerHeight * 0.4 && section.bottom > innerHeight * 0.6;
     const next = inside ? current + way : current;
-    projects[Math.min(projects.length - 1, Math.max(0, next))].scrollIntoView({ block: "center", behavior: still.matches ? "instant" : "smooth" });
+    projects[Math.min(projects.length - 1, Math.max(0, next))].scrollIntoView({ block: "center", behavior: "smooth" });
   }, { signal });
   update();
 });

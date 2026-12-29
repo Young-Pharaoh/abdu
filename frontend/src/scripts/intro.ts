@@ -6,7 +6,22 @@ const stage = document.getElementById("intro")!;
 
 const WORDS = [["Hello", "en"], ["Hola", "es"], ["مرحبا", "ar"]] as const;
 const GATHER = 2700, LAND = 1300;
-const MOUTH = { row: 31, col: 43 };
+// Mouth opening in the portrait. The cavity is the sparse gap on dark, the dense one on light.
+const MOUTH = { row: 31, col: 40 };
+const smooth = (v: number) => { const c = clamp(v); return c * c * (3 - 2 * c); };
+
+/** How far the mouth opens, and how rounded it is, for one spoken letter. */
+function viseme(letter: string): [open: number, round: number] {
+  const c = letter.toLowerCase();
+  if ("mbpمب".includes(letter) || "mbp".includes(c)) return [0.04, 0.15];
+  if ("oóöuúüو".includes(c) || letter === "و") return [0.7, 1];
+  if ("aáàä".includes(c) || "اأآه".includes(letter)) return [1, 0.08];
+  if (letter === "ح") return [0.78, 0.12];
+  if ("eéèiíïy".includes(c) || "يى".includes(letter)) return [0.56, 0];
+  if ("fv".includes(c)) return [0.18, 0];
+  if ("lr".includes(c) || letter === "ر" || letter === "ل") return [0.34, 0.05];
+  return [0.4, 0.1];
+}
 
 function start() {
   const canvas = stage.querySelector("canvas")!, ctx = canvas.getContext("2d")!;
@@ -76,7 +91,7 @@ function start() {
   });
 
   // --- Drawing. `clock` only advances while the page is visible, so a background tab waits for its visitor ---
-  let clock = 0, previous = 0, talk = 0, pace = 16, landing = -1, skipped = false, over = false;
+  let clock = 0, previous = 0, speech = 0, want = 0, round = 0, wantRound = 0, pace = 16, landing = -1, skipped = false, over = false;
   const timers = new Set<{ at: number; done: () => void }>();
   const sleep = (ms: number) => skipped ? Promise.resolve() : new Promise<void>((done) => timers.add({ at: clock + ms, done }));
 
@@ -96,12 +111,38 @@ function start() {
       stamp(glyph, 1, m.x, m.y, 1, (0.55 + 0.45 * m.seed) * (1 - settle) + alpha * settle);
       return;
     }
-    // Settled: cools from green to ink, and moves a little around the mouth while talking.
+    // Settled: cools from green to ink. While a greeting is typed, the jaw and lips follow the letter.
     const warm = clamp(1 - (clock - m.delay - m.time) / 420);
-    const dr = (m.row - MOUTH.row) / 0.6, dc = m.col - MOUTH.col, near = talk * clamp(1 - Math.hypot(dr * 0.9, dc) / 15);
-    m.x = tx; m.y = ty + Math.sign(dr || 1) * near * face.lh * 0.55;
-    stamp(m.glyph, 0, m.x, m.y, 1, alpha * (1 - warm * 0.7) + near * 0.4);
-    if (warm > 0) stamp(m.glyph, 1, m.x, m.y, 1, warm * 0.9);
+    const across = smooth(1 - Math.abs(m.col - MOUTH.col) / 8.5);
+    let dx = 0, dy = 0, fade = 0, glyph = m.glyph;
+    if (speech > 0.01 && across > 0) {
+      const lip = across;
+      if (m.row >= 29 && m.row <= 30) {
+        dy = -speech * 0.18 * lip * face.lh;
+        dx = (MOUTH.col - m.col) * speech * round * 0.05 * lip * face.cw;
+      } else if (m.row === MOUTH.row) {
+        dy = speech * 0.08 * lip * face.lh;
+        dx = (m.col - MOUTH.col) * speech * (0.08 - round * 0.14) * lip * face.cw;
+        // Only the cavity changes: the mustache beside it stays intact.
+        const cavity = Math.abs(m.col - MOUTH.col) <= 4 && (light ? m.glyph >= 9 : m.glyph <= 4);
+        if (cavity) {
+          const step = Math.round(speech * 2 * lip);
+          if (step) glyph = light ? Math.min(RAMP.length - 1, m.glyph + step) : Math.max(0, m.glyph - step);
+          fade = light ? 0 : speech * 0.18 * lip;
+        }
+      } else if (m.row >= 32 && m.row <= 38) {
+        // The jaw drops as one piece, then eases into the neck so the chin stays intact.
+        const drop = m.row <= 36 ? 1 : m.row === 37 ? 0.42 : 0.16;
+        dy = speech * 0.68 * lip * drop * face.lh;
+        dx = (m.col - MOUTH.col) * speech * (0.08 - round * 0.14) * lip * drop * face.cw;
+      }
+    }
+    m.x = tx + dx; m.y = ty + dy;
+    if (glyph > 0) {
+      const ink = shade(glyph, m.row, m.col, now) * (1 - fade);
+      stamp(glyph, 0, m.x, m.y, 1, ink * (1 - warm * 0.7));
+      if (warm > 0) stamp(glyph, 1, m.x, m.y, 1, warm * 0.9);
+    }
   }
 
   function land(m: Mote, now: number, box: DOMRect) {
@@ -116,7 +157,9 @@ function start() {
     if (previous) pace += (now - previous - pace) * 0.1; // Slow devices skip the trails.
     clock += Math.min(now - (previous || now), 50);
     previous = now;
-    talk *= 0.88;
+    speech += (want - speech) * (want > speech ? 0.34 : 0.16);
+    round += (wantRound - round) * 0.28;
+    if (skipped) { want = 0; wantRound = 0; }
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     ctx.clearRect(0, 0, W, H);
     if (landing < 0) for (const m of motes) gather(m, now);
@@ -156,7 +199,12 @@ function start() {
     say.dir = lang === "ar" ? "rtl" : "ltr";
     const letters = [...word];
     say.classList.remove("idle");
-    for (let i = 1; i <= letters.length && !skipped; i++) { text.textContent = letters.slice(0, i).join(""); talk = 1; await sleep(95); }
+    for (let i = 1; i <= letters.length && !skipped; i++) {
+      text.textContent = letters.slice(0, i).join("");
+      [want, wantRound] = viseme(letters[i - 1]);
+      await sleep(95);
+    }
+    want = 0; wantRound = 0;
     say.classList.add("idle");
     await sleep(1000);
     say.classList.remove("idle");
