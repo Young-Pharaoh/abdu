@@ -51,11 +51,11 @@ const person = {
       try { const s = localStorage.getItem("theme"); if (s === "dark" || s === "light") document.documentElement.dataset.theme = s; } catch {}
     </script>
     {intro && <script is:inline>
-      // Plays on arrival or reload, but not when moving around the site or with reduced motion.
+      // Plays on arrival or reload, but not when moving around the site.
       try {
         const { type } = performance.getEntriesByType("navigation")[0];
         const inside = "routed" in document.documentElement.dataset || type === "back_forward" || (type === "navigate" && document.referrer.startsWith(location.origin + "/"));
-        if (!inside && !location.hash && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        if (!inside && !location.hash) {
           document.documentElement.classList.add("intro");
           history.scrollRestoration = "manual";
           // If the animation has not started by now, show the page without it.

@@ -4,7 +4,6 @@ import { clamp } from "./ascii";
 import { onPage } from "./page";
 
 const root = document.documentElement;
-const still = matchMedia("(prefers-reduced-motion: reduce)");
 // Only characters that never allow a line break, so text cannot move while it is decoded.
 const CODE = [..."abdu01<>$#*+=@~x%&"];
 // Next to Arabic, symbols would jump to the other side of a word. Letters stay where they are.
@@ -133,7 +132,7 @@ function cipher(element: HTMLElement, signal: AbortSignal) {
   function update() {
     waiting = 0;
     const box = element.getBoundingClientRect();
-    const progress = still.matches ? 1 : clamp((innerHeight * 0.94 - box.top) / (innerHeight * 0.42 + box.height * 0.55));
+    const progress = clamp((innerHeight * 0.94 - box.top) / (innerHeight * 0.42 + box.height * 0.55));
     if (progress === shown) return;
     shown = progress;
     for (const part of words) reveal(part, progress);
@@ -147,13 +146,11 @@ function cipher(element: HTMLElement, signal: AbortSignal) {
   const queue = () => { waiting ||= requestAnimationFrame(update); };
   addEventListener("scroll", queue, { signal, passive: true });
   addEventListener("resize", queue, { signal });
-  still.addEventListener("change", queue, { signal });
   update();
 }
 
 onPage("main", (signal) => {
   document.querySelectorAll<HTMLElement>("[data-cipher]").forEach((element) => cipher(element, signal));
-  if (still.matches) return;
   const blocks = document.querySelectorAll<HTMLElement>("[data-type], [data-decode], .print");
   const play = (element: HTMLElement) => {
     if (element.dataset.type) type(element, signal);

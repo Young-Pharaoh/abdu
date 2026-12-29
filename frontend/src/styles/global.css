@@ -316,17 +316,14 @@ main > .missing { min-height: calc(92svh - var(--bar)); padding-block: 40px; }
 [data-code]::before { content: attr(data-code); position: absolute; inset-block-start: 0; inset-inline-start: 0; line-height: normal; white-space: nowrap; visibility: visible; }
 .statement [data-code]::before { color: var(--dim); opacity: .5; }
 
-@media (prefers-reduced-motion: no-preference) {
-  :root { transition: --bg .5s, --panel .5s, --line .5s, --text .5s, --dim .5s, --strong .5s, --green .5s, --cyan .5s; }
-  :root[data-redraw] { transition: none; }
-}
+:root { transition: --bg .5s, --panel .5s, --line .5s, --text .5s, --dim .5s, --strong .5s, --green .5s, --cyan .5s; }
+:root[data-redraw] { transition: none; }
 /* Changing the theme redraws the screen from the top, one line at a time */
 :root[data-redraw] { view-transition-name: root !important; }
 [data-redraw]::view-transition-old(*) { animation: none !important; mix-blend-mode: normal; }
 [data-redraw]::view-transition-new(*) { animation: redraw .7s steps(26) both !important; mix-blend-mode: normal; }
 @keyframes redraw { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .caret, .portrait .back { animation: none; } }
 @media print {
   #cast, .bar, .portrait, .cta, .figure, .cmd { display: none !important; }
   body { background: none; }

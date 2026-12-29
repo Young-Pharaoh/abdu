@@ -10,12 +10,9 @@ import { onPage } from "./page";
 const root = document.documentElement;
 const canvas = document.getElementById("cast") as HTMLCanvasElement;
 const glyphs = createGlyphs(canvas, MAX * 3);
-const still = matchMedia("(prefers-reduced-motion: reduce)");
 const system = matchMedia("(prefers-color-scheme: dark)");
 
 const COOL = 420, TURN = 3800, RIPPLE = 1000;
-// A moment in which every figure looks complete, for visitors who prefer no motion.
-const POSE = 6.9;
 
 if (!glyphs) root.classList.remove("cast");
 else start(glyphs);
@@ -79,7 +76,7 @@ function start(glyphs: NonNullable<ReturnType<typeof createGlyphs>>) {
     place = fit(box, shown.cols, shown.rows, dpr);
     arrived = launched = now; landed = now;
     scene.active = Number(slot.dataset.active ?? -1);
-    render(shown, frame, still.matches ? POSE : 0, scene);
+    render(shown, frame, 0, scene);
     drawnAt = now;
 
     // Neighbors stay roughly together: both sides are sorted by their angle around the middle.
@@ -134,19 +131,17 @@ function start(glyphs: NonNullable<ReturnType<typeof createGlyphs>>) {
   // --- Drawing ---
   function draw(now: number) {
     if (!shown || !slot) return;
-    const cols = shown.cols, reach = Math.max(70, cols * place.cw * 0.17), unit = place.lh * dpr, clock = still.matches ? 0 : now;
-    warmth += ((mouse && !still.matches ? 1 : 0) - warmth) * 0.14;
+    const cols = shown.cols, reach = Math.max(70, cols * place.cw * 0.17), unit = place.lh * dpr;
+    warmth += ((mouse ? 1 : 0) - warmth) * 0.14;
     if (mouse) last = mouse;
     const age = ripple ? (now - ripple.at) / RIPPLE : 2;
     if (age > 1) ripple = null;
-    // Without motion, figures appear in place.
-    const appear = still.matches ? clamp((now - launched) / 220) : 1;
     glyphs.begin(scene.light, unit);
     for (let i = 0; i < MAX; i++) {
       const at = cell[i];
       const row = at < 0 ? 0 : Math.floor(at / cols), col = at < 0 ? 0 : at % cols;
       const glyph = at < 0 ? 0 : frame.glyph[at];
-      const alpha = glyph ? shade(glyph, row, col, clock) * frame.tone[at] * appear : 0;
+      const alpha = glyph ? shade(glyph, row, col, now) * frame.tone[at] : 0;
       const tx = at < 0 ? sx[i] : place.x + col * place.cw, ty = at < 0 ? sy[i] : place.y + row * place.lh;
       if (flying[i]) {
         const p = (now - launched - delay[i]) / time[i];
@@ -200,10 +195,10 @@ function start(glyphs: NonNullable<ReturnType<typeof createGlyphs>>) {
     if (!next) { if (dirty) { glyphs.begin(false, 20); glyphs.end(cool, hot); dirty = false; } return; }
     const names = next.dataset.figure!.split(" ");
     if (next !== slot) arrived = now;
-    const wanted = still.matches ? names[0] : names[Math.floor((now - arrived) / TURN) % names.length];
+    const wanted = names[Math.floor((now - arrived) / TURN) % names.length];
     if (next !== slot || wanted !== name) {
       const since = arrived, handover = fresh && wanted === "face" && "met" in root.dataset;
-      launch(next, wanted, now, still.matches || handover);
+      launch(next, wanted, now, handover);
       if (names.length > 1 && since !== now) arrived = since;
     }
 
@@ -216,9 +211,9 @@ function start(glyphs: NonNullable<ReturnType<typeof createGlyphs>>) {
     const active = Number(slot!.dataset.active ?? -1);
     if (active !== scene.active) { scene.active = active; drawnAt = 0; }
     // Characters change 24 times a second. Anything that moves between them is drawn at full speed.
-    if (inView && now - drawnAt > 40) { render(shown!, frame, still.matches ? POSE : (now - launched) / 1000, scene); drawnAt = now; dirty = true; }
+    if (inView && now - drawnAt > 40) { render(shown!, frame, (now - launched) / 1000, scene); drawnAt = now; dirty = true; }
     if (dirty || (busy && inView)) { draw(now); dirty = false; }
-    if (now < repaint || busy || (inView && !still.matches)) wake();
+    if (now < repaint || busy || inView) wake();
   }
   function wake() { if (!running) running = requestAnimationFrame(tick); }
 
@@ -228,12 +223,11 @@ function start(glyphs: NonNullable<ReturnType<typeof createGlyphs>>) {
   addEventListener("resize", () => { resize(); wake(); });
   addEventListener("pointermove", (event) => { if (event.pointerType === "mouse") { mouse = [event.clientX, event.clientY]; wake(); } }, { passive: true });
   root.addEventListener("pointerleave", () => { mouse = null; });
-  addEventListener("pointerdown", (event) => { if (!still.matches && !root.classList.contains("intro")) { ripple = { x: event.clientX, y: event.clientY, at: performance.now() }; wake(); } }, { passive: true });
+  addEventListener("pointerdown", (event) => { if (!root.classList.contains("intro")) { ripple = { x: event.clientX, y: event.clientY, at: performance.now() }; wake(); } }, { passive: true });
   document.addEventListener("visibilitychange", wake);
   document.addEventListener("recolor", recolor);
   document.addEventListener("recast", () => { dirty = true; drawnAt = 0; wake(); });
   document.addEventListener("introend", () => { root.dataset.met = ""; resize(); readColors(); tick(performance.now()); });
-  still.addEventListener("change", recolor);
   system.addEventListener("change", recolor);
 
   const fonts = [document.fonts.load('500 12px "JetBrains Mono Variable"'), document.fonts.load('700 12px "Noto Kufi Arabic"', "مرحبا")];
