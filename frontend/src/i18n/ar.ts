@@ -4,7 +4,7 @@ import type { Copy } from "./en";
 export const ar: Copy = {
   htmlLang: "ar",
   dir: "rtl",
-  name: "عبده طارق",
+  name: "عبدالرحمن طارق",
   comma: "، ",
   title: "عبده طارق | مهندس برمجيات Backend وCloud",
   description: "أدرس هندسة البرمجيات في كيتو، وأطوّر أنظمة Backend بلغتَي Java وPython، وأحوّل أعمالًا كانت تستغرق أيامًا إلى مهام تلقائية.",
