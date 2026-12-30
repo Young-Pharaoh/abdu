@@ -6,7 +6,7 @@ export const ar: Copy = {
   dir: "rtl",
   name: "عبدالرحمن طارق",
   comma: "، ",
-  title: "عبده طارق | مهندس برمجيات Backend وCloud",
+  title: "عبدالرحمن طارق | مهندس برمجيات Backend وCloud",
   description: "أدرس هندسة البرمجيات في كيتو، وأطوّر أنظمة Backend بلغتَي Java وPython، وأحوّل أعمالًا كانت تستغرق أيامًا إلى مهام تلقائية.",
   skip: "تخطَّ إلى المحتوى",
   nav: { projects: "المشاريع", skills: "المهارات", experience: "الخبرة", certifications: "الشهادات", contact: "تواصل معي", cv: "السيرة الذاتية (بالإنجليزية)", home: "الرئيسية" },
@@ -16,7 +16,7 @@ export const ar: Copy = {
   intro: { skip: "للتخطي، انقر أو اضغط أي مفتاح", skipTouch: "المس الشاشة للتخطي" },
   cmd: { who: "neofetch", about: "cat about.md", projects: "projects/", experience: "cat experience/iqvia.md", skills: "column -t skills.txt", certifications: "ls certifications/", learning: "ls learning/", me: "cat why.md", contact: "cat contact.txt" },
   portrait: {
-    alt: "صورة لعبده طارق بنظارته ولحيته، مرسومة برموز ASCII",
+    alt: "صورة لعبدالرحمن طارق بنظارته ولحيته، مرسومة برموز ASCII",
     flip: "شاهد كيف يعمل الموقع",
     back: "ارجع إلى الصورة",
     title: "ما وراء الموقع",
